@@ -1,6 +1,5 @@
-import type { NextConfig } from 'next';
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   // Enable React Strict Mode
   reactStrictMode: true,
 
@@ -18,6 +17,12 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
+  },
+
+  // Explicitly configure module resolution to prevent Vercel misdetecting the framework
+  experimental: {
+    // This helps Turbopack correctly resolve @/ paths in production
+    turboCss: true,
   },
 };
 
