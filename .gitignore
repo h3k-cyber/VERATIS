@@ -1,0 +1,12 @@
+.env
+.env.local
+.next/
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.vscode/
+.idea/
+tailwind.config.js
+next.config.mjs

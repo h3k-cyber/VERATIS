@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Production ignore
+.git/
+.github/
+
+# Dev only
+src/lib/supabase-server.ts
+src/lib/supabase-client.ts
+
+# Tests
+src/lib/**/*.test.ts
+vitest.config.ts
+coverage/
