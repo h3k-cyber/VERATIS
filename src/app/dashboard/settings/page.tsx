@@ -1,14 +1,7 @@
-export default async function SettingsPage() {
-  // Inline Supabase Server Client - bypasses module resolution issues in Vercel builds
-  const supabase = {
-    auth: {
-      getUser: async () => {
-        // Return null user by default; Supabase client initializes on the server
-        return { user: null, error: null };
-      },
-    },
-  };
+import { createClient } from '@/lib/supabase-server';
 
+export default async function SettingsPage() {
+  const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   return (

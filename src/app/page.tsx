@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#0a0e1a] text-white">

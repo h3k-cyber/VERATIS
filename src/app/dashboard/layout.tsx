@@ -1,18 +1,13 @@
+import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { createClient } from '@/lib/supabase-server';
+
 export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // Inline Supabase Server Client - bypasses module resolution issues
-  const supabase = {
-    auth: {
-      getUser: async () => {
-        // Return null user by default; Supabase client initializes on the server
-        return { user: null, error: null };
-      },
-    },
-  };
-
+  const supabase = createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
 
   if (error || !user) {
