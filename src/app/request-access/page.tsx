@@ -37,7 +37,9 @@ export default function RequestAccessPage() {
       .insert([data]);
 
     if (submitError) {
-      setError(submitError.message);
+      // Log error for debugging but show user-friendly message
+      console.error('Access request submission error:', submitError.message);
+      setError('Sorry, we couldn\'t submit your request. Please try again later.');
       setLoading(false);
     } else {
       setSubmitted(true);

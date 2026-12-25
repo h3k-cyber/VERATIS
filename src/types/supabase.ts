@@ -90,6 +90,28 @@ export type Database = {
           reviewed_at: string | null;
           created_at: string | null;
         };
+        Insert: {
+          full_name: string;
+          email: string;
+          company_name?: string | null;
+          website_url?: string | null;
+          business_type?: string | null;
+          message?: string | null;
+          status?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string | null;
+        };
+        Update: {
+          full_name?: string;
+          email?: string;
+          company_name?: string | null;
+          website_url?: string | null;
+          business_type?: string | null;
+          message?: string | null;
+          status?: 'pending' | 'approved' | 'rejected';
+          reviewed_at?: string | null;
+          created_at?: string | null;
+        };
       };
       assets: {
         Row: {
