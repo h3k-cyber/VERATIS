@@ -18,12 +18,6 @@ const nextConfig = {
       },
     ],
   },
-
-  // Explicitly configure module resolution to prevent Vercel misdetecting the framework
-  experimental: {
-    // This helps Turbopack correctly resolve @/ paths in production
-    turboCss: true,
-  },
 };
 
 export default nextConfig;
