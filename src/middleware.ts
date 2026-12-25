@@ -36,17 +36,17 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Allow root route and public pages
-  if (
-    !user &&
-    !request.nextUrl.pathname.startsWith('/login') &&
-    !request.nextUrl.pathname.startsWith('/request-access') &&
-    !request.nextUrl.pathname.startsWith('/methodology') &&
-    !request.nextUrl.pathname.startsWith('/pricing') &&
-    !request.nextUrl.pathname.startsWith('/verify/') &&
-    !request.nextUrl.pathname.startsWith('/api/')
-  ) {
-    return NextResponse.redirect(new URL('/login', request.url));
+  // Allow root route and public pages (no auth required)
+  const publicPaths = ['/login', '/request-access', '/methodology', '/pricing', '/verify/', '/'];
+  const isPublicPath = publicPaths.some(path =>
+    request.nextUrl.pathname === path ||
+    request.nextUrl.pathname.startsWith(path.slice(0, -1))
+  );
+
+  if (!user && !isPublicPath && !request.nextUrl.pathname.startsWith('/api/')) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/login';
+    return NextResponse.redirect(url);
   }
 
   return response;
