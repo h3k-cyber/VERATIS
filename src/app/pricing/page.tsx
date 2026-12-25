@@ -8,6 +8,7 @@ export default function PricingPage() {
           Veratis
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6">
+          <Link className="text-sm font-medium hover:text-emerald-400" href="/technology">Technology</Link>
           <Link className="text-sm font-medium hover:text-emerald-400" href="/methodology">Methodology</Link>
           <Link className="text-sm font-medium hover:text-emerald-400" href="/pricing">Pricing</Link>
           <Link className="text-sm font-medium hover:text-emerald-400" href="/login">Login</Link>

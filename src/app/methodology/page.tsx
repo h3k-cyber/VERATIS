@@ -8,6 +8,7 @@ export default function MethodologyPage() {
           Veratis
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6">
+          <Link className="text-sm font-medium hover:text-emerald-400" href="/technology">Technology</Link>
           <Link className="text-sm font-medium hover:text-emerald-400" href="/methodology">Methodology</Link>
           <Link className="text-sm font-medium hover:text-emerald-400" href="/pricing">Pricing</Link>
           <Link className="text-sm font-medium hover:text-emerald-400" href="/login">Login</Link>
@@ -17,9 +18,22 @@ export default function MethodologyPage() {
       <main className="flex-1 container mx-auto px-4 py-12 max-w-4xl space-y-8">
         <h1 className="text-4xl font-bold tracking-tighter text-emerald-400">Assessment Methodology</h1>
         <p className="text-gray-300 text-lg">
-          VERATIS provides rigorous, continuous security verification tailored for growing businesses. Our deterministic scoring engine ensures consistent evaluation across six essential security categories.
+          VERATIS provides rigorous, continuous security verification tailored for growing businesses. Our assessment lifecycle is powered by the <strong>METIS</strong> intelligent assessment engine, ensuring coordinated security evaluations, and <strong>Cortex</strong> persistent memory, which retains historical security insights and ensures continuity across every assessment.
         </p>
 
+        <section className="space-y-4 pt-4">
+          <h2 className="text-2xl font-bold text-white">The Assessment Lifecycle</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="bg-white/5 border border-white/10 p-4 rounded text-sm text-gray-300"><strong>1. Assessment Planning:</strong> METIS initializes assessment scopes based on Cortex historical context.</div>
+            <div className="bg-white/5 border border-white/10 p-4 rounded text-sm text-gray-300"><strong>2. Structured Evaluation:</strong> METIS coordinates specialized security checks across architecture and dependencies.</div>
+            <div className="bg-white/5 border border-white/10 p-4 rounded text-sm text-gray-300"><strong>3. Evidence Review:</strong> Security observations are validated against rigorous criteria.</div>
+            <div className="bg-white/5 border border-white/10 p-4 rounded text-sm text-gray-300"><strong>4. Contextual Knowledge:</strong> Cortex retains insights for future verification and continuous monitoring.</div>
+            <div className="bg-white/5 border border-white/10 p-4 rounded text-sm text-gray-300"><strong>5. Security Scoring:</strong> Our deterministic engine calculates posture scores and assigns letter grades.</div>
+            <div className="bg-white/5 border border-white/10 p-4 rounded text-sm text-gray-300"><strong>6. Reporting &amp; Reassessment:</strong> Transparent reports and verifiable badges are issued, followed by periodic reassessment.</div>
+          </div>
+        </section>
+
+        <h2 className="text-2xl font-bold text-white pt-8">Security Categories</h2>
         <div className="space-y-6">
           <div className="bg-white/5 border border-white/10 p-6 rounded-lg space-y-2">
             <h3 className="text-xl font-bold text-white">1. Identity and Access Management (25%)</h3>
