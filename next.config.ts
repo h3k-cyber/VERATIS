@@ -3,9 +3,6 @@ const nextConfig = {
   // Enable React Strict Mode
   reactStrictMode: true,
 
-  // Use Vercel's recommended output for App Router
-  output: 'standalone',
-
   // Image configuration for optimized images (remotePatterns is the new way)
   images: {
     remotePatterns: [
