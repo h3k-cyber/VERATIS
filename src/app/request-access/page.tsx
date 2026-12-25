@@ -22,13 +22,20 @@ export default function RequestAccessPage() {
     setError(null);
 
     const formData = new FormData(e.currentTarget);
+    const getString = (key: string): string | null => {
+      const val = formData.get(key);
+      if (typeof val === 'string') {
+        return val.trim() || null;
+      }
+      return null;
+    };
     const data = {
       full_name: formData.get('full_name') as string,
       email: formData.get('email') as string,
-      company_name: formData.get('company_name') as string,
-      website_url: formData.get('website_url') as string,
+      company_name: getString('company_name'),
+      website_url: getString('website_url'),
       business_type: formData.get('business_type') as string,
-      message: formData.get('message') as string,
+      message: getString('message'),
     };
 
     const supabase = createClient();
