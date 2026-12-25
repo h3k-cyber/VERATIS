@@ -36,7 +36,8 @@ export default function PricingPage() {
           <ul className="space-y-3 text-sm text-gray-300">
             <li className="flex items-center">✓ Weekly security assessments</li>
             <li className="flex items-center">✓ Transparent scoring & grade</li>
-            <li className="flex items-center">✓ Publicly verifiable security badge</li>
+            <li className="flex items-center">Eligibility for a publicly verifiable VERATIS security badge.</li>
+            <p className="text-xs text-gray-500">Verification badges are awarded only when the assessed website meets VERATIS's defined security requirements. Subscription payment does not guarantee verification.</p>
             <li className="flex items-center">✓ Clear remediation guidance</li>
             <li className="flex items-center">✓ Dedicated support</li>
           </ul>

@@ -169,6 +169,15 @@ export default function HomePage() {
           <Link className="text-xs hover:underline hover:text-primary" href="/privacy">
             Privacy Policy
           </Link>
+          <Link className="text-xs hover:underline hover:text-primary" href="/verification-policy">
+            Verification Policy
+          </Link>
+          <Link className="text-xs hover:underline hover:text-primary" href="/badge-usage-policy">
+            Badge Usage Policy
+          </Link>
+          <Link className="text-xs hover:underline hover:text-primary" href="/vulnerability-disclosure">
+            Vulnerability Disclosure
+          </Link>
         </nav>
       </footer>
     </div>

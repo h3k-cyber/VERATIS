@@ -189,7 +189,7 @@ export default function TechnologyPage() {
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               <div className="space-y-2">
                 <h4 className="font-bold text-emerald-400">Unmatched Continuity</h4>
-                <p className="text-sm text-gray-500">Better continuity between assessments ensures no security gaps are missed over time.</p>
+                <p className="text-sm text-gray-500">Historical assessment context helps identify recurring security issues and improve continuity between assessments.</p>
               </div>
               <div className="space-y-2">
                 <h4 className="font-bold text-emerald-400">Deeper Posture Insights</h4>
