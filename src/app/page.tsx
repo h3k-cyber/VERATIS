@@ -329,7 +329,7 @@ export default function HomePage() {
                 VERATIS is built for growing businesses - e-commerce sites, SaaS companies, and other organizations that need continuous external security monitoring without the complexity of enterprise security teams.
               </p>
             </details>
-            <details className="bg-[color_21] p-4 rounded-lg border-border">
+            <details className="bg-[color_21] p-4 rounded-lg border border-border">
               <summary className="font-medium text-foreground cursor-pointer">How frequently are assessments performed?</summary>
               <p className="mt-2 text-muted-foreground text-sm">
                 Assessments are performed weekly for active subscriptions. The verification badge reflects the latest assessment results and is automatically updated based on ongoing monitoring.
