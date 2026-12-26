@@ -48,7 +48,6 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:block">
-              {/* Product visualization */}
               <div className="bg-[#0a0e1a] rounded-2xl p-6 md:p-8 lg:p-10 relative overflow-hidden">
                 <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#080d17] to-[#0d1522] opacity-5"></div>
                 <div className="relative z-10 text-center">
@@ -159,7 +158,7 @@ export default function HomePage() {
               <h2 className="text-2xl font-bold mb-4 text-foreground">View Sample Certificate</h2>
               <p className="text-muted-foreground mb-4">
                 See how VERATIS verification badges appear in practice and how customers can verify authenticity.
-              </p>
+              </span>
               <span className="text-primary font-medium">View Sample Certificate →</span>
             </div>
           </div>
