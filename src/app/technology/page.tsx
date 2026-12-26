@@ -1,112 +1,111 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: "Technology | The Intelligence Behind VERATIS",
-  description: "Learn about the core intelligence architecture of VERATIS, powered by METIS multi-agent security engine and Cortex contextual memory.",
+export const metadata = {
+  title: "Technology | METIS & CORTEX Intelligence Platform",
+  description: "Learn about VERATIS's core technology: METIS for assessment orchestration and CORTEX for continuous intelligence.",
 };
 
 export default function TechnologyPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#0a0e1a] text-white">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       {/* Header */}
-      <header className="px-4 lg:px-6 h-16 flex items-center border-b border-white/10 bg-[#0a0e1a]/50 backdrop-blur supports-[backdrop-filter]:bg-[#0a0e1a]/60">
+      <header className="px-4 lg:px-6 h-16 flex items-center border-b border-border bg-background/50 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <Link href="/" className="flex items-center justify-center">
-          <span className="font-bold text-xl tracking-tighter uppercase text-emerald-400">Veratis</span>
+          <span className="font-bold text-xl tracking-tighter uppercase text-primary">Veratis</span>
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6">
-          <Link className="text-sm font-medium hover:text-emerald-400 transition-colors" href="/technology">
+          <Link className="text-sm font-medium hover:text-primary transition-colors" href="/technology">
             Technology
           </Link>
-          <Link className="text-sm font-medium hover:text-emerald-400 transition-colors" href="/methodology">
+          <Link className="text-sm font-medium hover:text-primary transition-colors" href="/methodology">
             Methodology
           </Link>
-          <Link className="text-sm font-medium hover:text-emerald-400 transition-colors" href="/pricing">
+          <Link className="text-sm font-medium hover:text-primary transition-colors" href="/pricing">
             Pricing
           </Link>
-          <Link className="text-sm font-medium hover:text-emerald-400 transition-colors" href="/login">
-            Login
+          <Link className="text-sm font-medium hover:text-primary transition-colors" href="/request-access">
+            Request Access
           </Link>
         </nav>
       </header>
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="w-full py-12 md:py-24 lg:py-32 border-b border-white/10">
+        <section className="w-full py-12 md:py-24 lg:py-32 border-b border-border">
           <div className="container px-4 md:px-6 max-w-5xl mx-auto text-center space-y-4">
             <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
-              The Intelligence Behind <span className="text-emerald-400">VERATIS</span>
+              The Intelligence Behind <span className="text-primary">VERATIS</span>
             </h1>
-            <p className="mx-auto max-w-[700px] text-gray-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Coordinated intelligence. Persistent knowledge. Transparent security.
+            <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+              Coordinated assessment engine. Persistent knowledge base. Transparent verification.
             </p>
           </div>
         </section>
 
         {/* Ecosystem Overview */}
-        <section className="w-full py-16 md:py-24 bg-white/5">
+        <section className="w-full py-16 md:py-24 bg-accent/5">
           <div className="container px-4 md:px-6 max-w-6xl mx-auto">
             <div className="grid gap-12 lg:grid-cols-2 items-center">
               <div className="space-y-6">
-                <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">A Unified Intelligence Ecosystem</h2>
-                <p className="text-gray-400 text-lg">
+                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">A Unified Intelligence Ecosystem</h2>
+                <p className="text-muted-foreground text-lg">
                   VERATIS is built upon a sophisticated technological foundation designed to move beyond simple point-in-time scans. Our architecture creates a continuous cycle of assessment, learning, and verification.
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-4">
-                    <div className="mt-1 flex-shrink-0 w-8 h-8 rounded bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">V</div>
+                    <div className="mt-1 flex-shrink-0 w-8 h-8 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold">V</div>
                     <div>
-                      <h4 className="font-bold text-white">VERATIS — The Platform</h4>
-                      <p className="text-sm text-gray-500 text-balance">The intuitive interface where security outcomes are visualized, managed, and verified.</p>
+                      <h4 className="font-bold text-foreground">VERATIS — The Platform</h4>
+                      <p className="text-sm text-muted-foreground">The intuitive interface where security outcomes are visualized, managed, and verified.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="mt-1 flex-shrink-0 w-8 h-8 rounded bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">M</div>
+                    <div className="mt-1 flex-shrink-0 w-8 h-8 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold">M</div>
                     <div>
-                      <h4 className="font-bold text-white">METIS — The Intelligence</h4>
-                      <p className="text-sm text-gray-500 text-balance">Coordinating specialized security assessment and analysis workflows with consistent rigor.</p>
+                      <h4 className="font-bold text-foreground">METIS — The Assessment Engine</h4>
+                      <p className="text-sm text-muted-foreground">Automated security assessment engine that coordinates specialized workflows with consistent rigor.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="mt-1 flex-shrink-0 w-8 h-8 rounded bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">C</div>
+                    <div className="mt-1 flex-shrink-0 w-8 h-8 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold">C</div>
                     <div>
-                      <h4 className="font-bold text-white">CORTEX — The Memory</h4>
-                      <p className="text-sm text-gray-500 text-balance">Preserving historical context and security insights to ensure every assessment builds on the last.</p>
+                      <h4 className="font-bold text-foreground">CORTEX — The Intelligence Core</h4>
+                      <p className="text-sm text-muted-foreground">Continuous learning system that builds intelligence from completed assessments to improve future results.</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Architecture Visualization */}
-              <div className="relative p-8 border border-white/10 rounded-2xl bg-[#0a0e1a] shadow-2xl overflow-hidden min-h-[400px] flex items-center justify-center">
-                <svg width="400" height="340" viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg" className="max-w-full">
-                  {/* Nodes */}
-                  <rect x="125" y="20" width="150" height="60" rx="8" fill="#10b981" fillOpacity="0.1" stroke="#10b981" strokeWidth="2" />
-                  <text x="200" y="50" textAnchor="middle" fill="#10b981" fontSize="14" fontWeight="bold" fontFamily="sans-serif">VERATIS</text>
-                  <text x="200" y="68" textAnchor="middle" fill="#6b7280" fontSize="10" fontFamily="sans-serif">The Platform</text>
-
-                  <rect x="125" y="140" width="150" height="60" rx="8" fill="#10b981" fillOpacity="0.05" stroke="#10b981" strokeWidth="2" strokeDasharray="4 4" />
-                  <text x="200" y="170" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="bold" fontFamily="sans-serif">METIS</text>
-                  <text x="200" y="188" textAnchor="middle" fill="#6b7280" fontSize="10" fontFamily="sans-serif">The Intelligence</text>
-
-                  <rect x="125" y="260" width="150" height="60" rx="8" fill="#10b981" fillOpacity="0.05" stroke="#10b981" strokeWidth="2" />
-                  <text x="200" y="290" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="bold" fontFamily="sans-serif">CORTEX</text>
-                  <text x="200" y="308" textAnchor="middle" fill="#6b7280" fontSize="10" fontFamily="sans-serif">The Memory</text>
-
-                  {/* Connections */}
-                  <path d="M200 80V140" stroke="#10b981" strokeWidth="1.5" strokeOpacity="0.4" />
-                  <path d="M200 200V260" stroke="#10b981" strokeWidth="1.5" strokeOpacity="0.4" />
-
-                  {/* Animated indicators (simulated with CSS animations on the actual page) */}
-                  <circle cx="200" cy="110" r="3" fill="#10b981">
-                    <animate attributeName="cy" from="80" to="140" dur="2s" repeatCount="indefinite" />
-                    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
-                  </circle>
-                  <circle cx="200" cy="230" r="3" fill="#10b981">
-                    <animate attributeName="cy" from="200" to="260" dur="2s" repeatCount="indefinite" />
-                    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
-                  </circle>
-                </svg>
+              {/* Simple Architecture Diagram */}
+              <div className="relative p-8 border border-border rounded-2xl bg-accent/5 shadow-lg overflow-hidden min-h-[400px] flex items-center justify-center">
+                <div className="text-center space-y-6">
+                  <div className="absolute -top-4 -right-4 w-16 h-16 bg-primary/20 rounded-full animate-pulse"></div>
+                  <div className="grid grid-cols-3 gap-4 items-center">
+                    <div className="bg-background p-4 rounded-lg border border-border text-center">
+                      <div className="text-2xl font-bold text-primary">V</div>
+                      <div className="text-sm text-muted-foreground">VERATIS</div>
+                      <div className="text-xs">Platform</div>
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <div className="w-8 h-8 rounded-full bg-primary/20"></div>
+                      <div className="text-sm text-primary">connects</div>
+                    </div>
+                    <div className="bg-background p-4 rounded-lg border border-border text-center">
+                      <div className="text-2xl font-bold text-primary">M</div>
+                      <div className="text-sm text-muted-foreground">METIS</div>
+                      <div className="text-xs">Assessment</div>
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <div className="w-8 h-8 rounded-full bg-primary/20"></div>
+                      <div className="text-sm text-primary">feeds</div>
+                    </div>
+                    <div className="bg-background p-4 rounded-lg border border-border text-center">
+                      <div className="text-2xl font-bold text-primary">C</div>
+                      <div className="text-sm text-muted-foreground">CORTEX</div>
+                      <div className="text-xs">Intelligence</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -116,103 +115,109 @@ export default function TechnologyPage() {
         <section className="w-full py-16 md:py-24">
           <div className="container px-4 md:px-6 max-w-6xl mx-auto space-y-16">
             <div className="grid gap-12 lg:grid-cols-2 items-center">
-              <div className="order-2 lg:order-1 space-y-4">
-                <div className="inline-block px-3 py-1 rounded bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-wider">Intelligence</div>
-                <h3 className="text-3xl font-bold">METIS: Multi-Agent Assessment Engine</h3>
-                <p className="text-gray-400">
-                  METIS coordinates specialized intelligence workflows to support structured security assessments. It breaks down complex security evaluations into manageable tasks, ensuring every part of your infrastructure is reviewed with consistent rigor and evidence-based validation.
+              <div className="bg-accent/5 border border-border p-8 rounded-2xl">
+                 <div className="text-primary font-bold text-2xl mb-4">METIS: Automated Security Assessment Engine</div>
+                <p className="text-muted-foreground mb-4">
+                  METIS coordinates specialized security assessment workflows to support structured evaluations. It breaks down complex security assessments into manageable tasks, ensuring every asset is reviewed with consistent rigor and evidence-based validation.
                 </p>
-                <ul className="space-y-2 text-sm text-gray-500">
+                <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    Coordinated assessment workflows
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Recurring external assessments
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    Structured evidence review and validation
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Evidence-based validation
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Structured findings with confidence levels
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
                     Consistent, high-quality security reporting
                   </li>
                 </ul>
               </div>
-              <div className="order-1 lg:order-2 bg-white/5 border border-white/10 p-10 rounded-2xl">
-                 <div className="w-full aspect-video bg-[#0a0e1a] border border-white/10 rounded flex items-center justify-center overflow-hidden">
-                    <div className="text-emerald-500 font-mono text-xs opacity-50 select-none">
-                      assessment_engine.execute_workflow("metis-standard-v1")
-                    </div>
-                 </div>
+              <div className="space-y-4">
+                <div className="inline-block px-3 py-1 rounded bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Intelligence</div>
+                <h3 className="text-3xl font-bold">METIS — Automated Security Assessment Engine</h3>
+                <p className="text-muted-foreground">
+                  METIS coordinates VERATIS's external security assessment workflows, turning observable security signals into structured findings and actionable assessment results.
+                </p>
               </div>
             </div>
 
             <div className="grid gap-12 lg:grid-cols-2 items-center">
-              <div className="bg-white/5 border border-white/10 p-10 rounded-2xl">
-                 <div className="w-full aspect-video bg-[#0a0e1a] border border-white/10 rounded flex items-center justify-center overflow-hidden">
-                    <div className="text-emerald-500 font-mono text-xs opacity-50 select-none">
-                      knowledge_store.retrieve_context("org-482-historical")
-                    </div>
-                 </div>
-              </div>
               <div className="space-y-4">
-                <div className="inline-block px-3 py-1 rounded bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-wider">Memory</div>
-                <h3 className="text-3xl font-bold">Cortex: Persistent Knowledge Architecture</h3>
-                <p className="text-gray-400">
-                  Cortex is designed to preserve relevant security knowledge and historical assessment context. Instead of treating every scan as a disconnected event, Cortex retains verified observations and remediation insights, allowing future assessments to build upon existing knowledge and provide deeper security continuity.
+                <div className="inline-block px-3 py-1 rounded bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Memory</div>
+                <h3 className="text-3xl font-bold">CORTEX — Continuous Learning & Adaptive Intelligence</h3>
+                <p className="text-muted-foreground">
+                  CORTEX helps VERATIS build intelligence from completed assessments, retaining validated observations and remediation insights so previous experience can inform future assessments.
                 </p>
-                <ul className="space-y-2 text-sm text-gray-500">
+                <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    Persistent contextual security memory
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Historical assessment context
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    Retention of historical remediation insights
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Retention of validated facts
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    Context-aware assessment acceleration
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Knowledge reuse across assessments
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Baseline comparison for meaningful change detection
                   </li>
                 </ul>
+              </div>
+              <div className="bg-accent/5 border border-border p-8 rounded-2xl">
+                <div className="text-primary font-bold text-2xl mb-4">CORTEX: Persistent Knowledge Architecture</div>
+                <p className="text-muted-foreground text-sm">
+                  CORTEX preserves relevant security knowledge and historical assessment context. Instead of treating every scan as a disconnected event, CORTEX retains validated observations and remediation insights, allowing future assessments to build upon existing knowledge.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
         {/* Benefits Section */}
-        <section className="w-full py-16 md:py-24 border-t border-white/10">
+        <section className="w-full py-16 md:py-24 border-t border-border">
           <div className="container px-4 md:px-6 max-w-6xl mx-auto">
             <div className="text-center space-y-4 mb-12">
-              <h2 className="text-3xl font-bold tracking-tight text-white">Why It Matters to Your Business</h2>
-              <p className="text-gray-400">Built for security outcome, not just compliance check-marks.</p>
+              <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Why It Matters to Your Business</h2>
+              <p className="text-muted-foreground">Built for security outcomes, not just compliance checkmarks.</p>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               <div className="space-y-2">
-                <h4 className="font-bold text-emerald-400">Unmatched Continuity</h4>
-                <p className="text-sm text-gray-500">Historical assessment context helps identify recurring security issues and improve continuity between assessments.</p>
+                <h4 className="font-bold text-primary">Unmatched Continuity</h4>
+                <p className="text-sm text-muted-foreground">Historical assessment context helps identify recurring security issues and improve continuity between assessments.</p>
               </div>
               <div className="space-y-2">
-                <h4 className="font-bold text-emerald-400">Deeper Posture Insights</h4>
-                <p className="text-sm text-gray-500">Clearer understanding of historical security posture helps identify long-term trends and risks.</p>
+                <h4 className="font-bold text-primary">Deeper Posture Insights</h4>
+                <p className="text-sm text-muted-foreground">Clearer understanding of security posture trends helps identify long-term risks.</p>
               </div>
               <div className="space-y-2">
-                <h4 className="font-bold text-emerald-400">Actionable Remediation</h4>
-                <p className="text-sm text-gray-500">Structured review of security observations leads to more actionable and effective remediation guidance.</p>
+                <h4 className="font-bold text-primary">Actionable Remediation</h4>
+                <p className="text-sm text-muted-foreground">Structured review of security observations leads to more effective remediation guidance.</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* Responsible Security */}
-        <section className="w-full py-16 md:py-24 bg-white/5">
+        <section className="w-full py-16 md:py-24 bg-accent/5">
           <div className="container px-4 md:px-6 max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-2xl font-bold text-white">Responsible Security Principles</h2>
-            <p className="text-gray-400 italic">
+            <h2 className="text-2xl font-bold text-foreground">Responsible Security Principles</h2>
+            <p className="text-muted-foreground italic">
               "We believe in transparent, evidence-based security. Our technology is designed to enhance human assessment capability, not replace the rigor of expert security verification."
             </p>
             <div className="pt-8">
               <Link
-                className="inline-flex h-12 items-center justify-center rounded-md bg-emerald-500 px-8 text-sm font-bold text-[#0a0e1a] shadow transition-colors hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-bold text-background shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 href="/request-access"
               >
                 Request Access for Your Business
@@ -223,18 +228,15 @@ export default function TechnologyPage() {
       </main>
 
       {/* Footer */}
-      <footer className="py-6 border-t border-white/10 px-4 md:px-6 flex flex-col sm:flex-row items-center bg-[#0a0e1a]">
-        <p className="text-xs text-gray-500">
+      <footer className="py-6 border-t border-border px-4 md:px-6 flex flex-col sm:flex-row items-center bg-background">
+        <p className="text-xs text-muted-foreground">
           © 2026 VERATIS. All rights reserved.
         </p>
         <nav className="sm:ml-auto flex gap-4 sm:gap-6 mt-4 sm:mt-0">
-          <Link className="text-xs hover:underline hover:text-emerald-400 text-gray-500 transition-colors" href="/technology">
-            Technology
-          </Link>
-          <Link className="text-xs hover:underline hover:text-emerald-400 text-gray-500 transition-colors" href="/terms">
+          <Link className="text-xs hover:underline hover:text-primary" href="/terms">
             Terms of Service
           </Link>
-          <Link className="text-xs hover:underline hover:text-emerald-400 text-gray-500 transition-colors" href="/privacy">
+          <Link className="text-xs hover:underline hover:text-primary" href="/privacy">
             Privacy Policy
           </Link>
         </nav>
