@@ -23,7 +23,7 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="flex-1 flex flex-col items-center justify-center px-4">
-        <div className="space-y-8 max-w-[800px] text-left">
+        <div className="w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
               <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
@@ -32,7 +32,7 @@ export default function HomePage() {
               <p className="text-lg text-muted-foreground md:text-xl">
                 Security you can verify. Trust your customers can see. Automated weekly external security assessments, plain-English remediation guidance and verifiable security badges built for growing businesses — no enterprise security team required.
               </p>
-              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row gap-2">
                 <Link
                   className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   href="/request-access"
@@ -47,12 +47,13 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-            <div className="hidden lg:block">
+            <div className="lg:block">
+              {/* Product visualization */}
               <div className="bg-[#0a0e1a] rounded-2xl p-6 md:p-8 lg:p-10 relative overflow-hidden">
                 <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#080d17] to-[#0d1522] opacity-5"></div>
                 <div className="relative z-10 text-center">
-                  <div className="inline-flex items-center justify-center rounded-full bg-[#1dedca]/20 w-20 h-20 mb-4">
-                    <span className="text-2xl font-bold [color_4]">V</span>
+                  <div className="inline-flex items-center justify-center rounded-full bg-[#2dd4bf]/20 w-20 h-20 mb-4">
+                    <span className="text-xl font-bold [color_4]">V</span>
                   </div>
                   <p className="text-sm text-[#6b7280] mb-2">Sample Assessment</p>
                   <p className="text-sm text-[#6b7280]">Grade: B • 87/100</p>
@@ -271,7 +272,7 @@ export default function HomePage() {
 
       {/* Pricing */}
       <section className="w-full py-12 md:py-24 bg-[#161d29]">
-        <div className="container px-4 md:px-6 max-w-4xl text-center">
+        <div className="container px-4 md:px-6 text-center">
           <h2 className="text-3xl font-bold mb-4 text-foreground">Simple, Transparent Pricing</h2>
           <p className="text-muted-foreground text-lg mb-8">
             Professional security verification and continuous monitoring for growing businesses.
@@ -322,13 +323,13 @@ export default function HomePage() {
                 VERATIS assesses your public-facing infrastructure from an external security perspective. We check SSL/TLS configuration, email authentication (SPF/DKIM/DMARC), exposed assets, security headers, and other observable security configurations.
               </p>
             </details>
-            <details className="bg-[#1e2535] p-4 rounded-lg border-border">
+            <details className="bg-[color_21] p-4 rounded-lg border-border">
               <summary className="font-medium text-foreground cursor-pointer">Who is VERATIS designed for?</summary>
               <p className="mt-2 text-muted-foreground text-sm">
                 VERATIS is built for growing businesses - e-commerce sites, SaaS companies, and other organizations that need continuous external security monitoring without the complexity of enterprise security teams.
               </p>
             </details>
-            <details className="bg-[color_21] p-4 rounded-lg border border-border">
+            <details className="bg-[color_21] p-4 rounded-lg border-border">
               <summary className="font-medium text-foreground cursor-pointer">How frequently are assessments performed?</summary>
               <p className="mt-2 text-muted-foreground text-sm">
                 Assessments are performed weekly for active subscriptions. The verification badge reflects the latest assessment results and is automatically updated based on ongoing monitoring.
