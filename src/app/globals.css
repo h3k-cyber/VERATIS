@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-border: hsl(var(--border));
-  --color-accent: hsl(var(--accent));
-  --color-emerald: hsl(var(--emerald));
-  --color-navy: hsl(var(--navy));
+  --color-background: 0 0% 100%;
+  --color-foreground: 220 10% 10%;
+  --color-primary: 170 85% 52%;
+  --color-primary-foreground: 210 60% 92%;
+  --color-muted: 220 10% 90%;
+  --color-muted-foreground: 220 10% 40%;
+  --color-border: 220 8% 10%;
+  --color-accent: 170 85% 52%;
+  --color-emerald: 170 85% 52%;
+  --color-navy: 220 9% 10%;
+  --color-navy-dark: 220 9% 5%;
+  --color-card: 0 0% 100%;
 }
 
 @layer base {
@@ -21,29 +23,41 @@
     --primary-foreground: 210 60% 92%;
     --muted: 220 10% 90%;
     --muted-foreground: 220 10% 40%;
-    --border: 220 8% 10%;
+    --border: 220 8% 90%;
     --accent: 170 85% 52%;
     --emerald: 170 85% 52%;
-    --navy: 220 10% 10%;
+    --navy: 220 9% 10%;
+    --navy-dark: 220 9% 5%;
+    --card: 0 0% 100%;
+    --surface: 240 5% 98%;
+    --surface-elevated: 0 0% 100%;
+    --text-primary: 220 10% 10%;
+    --text-secondary: 220 8% 40%;
+    --text-tertiary: 220 6% 50%;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --background: 220 20% 10%;
+      --background: 0 0% 5%;
       --foreground: 0 0% 93%;
       --primary: 170 85% 52%;
       --primary-foreground: 210 60% 92%;
       --muted: 220 10% 20%;
       --muted-foreground: 220 10% 60%;
-      --border: 220 10% 20%;
+      --border: 220 10% 15%;
       --accent: 170 85% 52%;
       --emerald: 170 85% 52%;
       --navy: 220 10% 10%;
+      --navy-dark: 0 0% 3%;
+      --card: 15 20% 15%;
+      --surface: 220 10% 12%;
+      --surface-elevated: 220 12% 18%;
+      --text-primary: 0 0% 93%;
+      --text-secondary: 220 10% 65%;
+      --text-tertiary: 220 8% 55%;
     }
   }
-}
 
-@layer base {
   body {
     color: hsl(var(--foreground));
     background-color: hsl(var(--background));
@@ -70,4 +84,12 @@
   transition-property: color, background-color, border-color;
   transition-time-function: ease-in-out;
   transition-duration: 150ms;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+  }
 }

@@ -1,17 +1,11 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect } from 'react';
-import { Analytics } from '../../components/analytics-initializer';
+
+export const metadata = {
+  title: "Sample Verification Certificate | VERATIS",
+  description: "View a sample VERATIS verification certificate design with security grade and assessment information.",
+};
 
 export default function SampleCertificatePage() {
-  // Track page view
-  useEffect(() => {
-    if (Analytics.isEnabled()) {
-      Analytics.pageView('/sample-certificate');
-    }
-  }, []);
-
   // Sample certificate data (fictional)
   const certificateData = {
     domain: "example-store.com",
@@ -41,6 +35,17 @@ export default function SampleCertificatePage() {
     }
   };
 
+  // Certificate-specific status colors with proper contrast against navy background
+  const getCertificateStatusColor = (status: string) => {
+    switch (status) {
+      case 'verified': return 'bg-emerald-500/30 text-emerald-700 border-emerald-500/40';
+      case 'pending': return 'bg-amber-500/20 text-amber-700 border-amber-500/30';
+      case 'expired': return 'bg-orange-500/20 text-orange-700 border-orange-500/30';
+      case 'revoked': return 'bg-red-500/20 text-red-700 border-red-500/30';
+      default: return 'bg-gray-500/20 text-gray-400 border-gray-400/30';
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <header className="px-4 lg:px-6 h-16 flex items-center border-b border-border bg-background/50 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -65,7 +70,7 @@ export default function SampleCertificatePage() {
           </div>
 
           {/* Certificate */}
-          <div className="bg-[#0a0e1a] border border-border rounded-2xl overflow-hidden shadow-xl max-w-2xl mx-auto">
+          <div className="bg-background border border-border rounded-2xl overflow-hidden shadow-xl max-w-2xl mx-auto">
             {/* Header */}
             <div className="bg-emerald-500 p-6 text-center">
               <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
@@ -209,15 +214,6 @@ export default function SampleCertificatePage() {
                 <span>Static badge images can be copied, but verification confirms domain ownership</span>
               </li>
             </ul>
-          </div>
-
-          {/* Disclaimer */}
-          <div className="bg-accent/5 border border-border rounded-lg p-6">
-            <h3 className="text-sm font-medium text-muted-foreground mb-2">Disclaimer</h3>
-            <p className="text-xs text-muted-foreground/70">
-              <strong>Important:</strong> The VERATIS Verified badge confirms that the assessed domain met VERATIS's predefined security assessment criteria at the time of evaluation.
-              It does not guarantee immunity from cyber threats, undiscovered vulnerabilities or future security incidents.
-            </p>
           </div>
 
           <div className="text-center pt-4">

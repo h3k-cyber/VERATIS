@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AnalyticsInitializer, Analytics } from "../components/analytics-initializer";
 
 export const metadata: Metadata = {
   title: "VERATIS | Build customer trust with verifiable website security",
@@ -61,7 +60,6 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         {children}
-        <AnalyticsInitializer />
       </body>
     </html>
   );

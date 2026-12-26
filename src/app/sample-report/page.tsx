@@ -1,6 +1,9 @@
-'use client';
-
 import Link from 'next/link';
+
+export const metadata = {
+  title: "Sample Security Report | VERATIS",
+  description: "View a sample VERATIS security assessment report with findings, grades, and remediation guidance.",
+};
 
 export default function SampleReportPage() {
   // Sample assessment data (fictional)
@@ -11,40 +14,40 @@ export default function SampleReportPage() {
     grade: "B",
     gradeStatus: "eligible",
     categories: [
-      { name: "Encryption & Transport Security", score: 95, passed: true },
-      { name: "Email Spoofing & Phishing Protection", score: 78, passed: false },
-      { name: "Exposed Assets & Misconfigurations", score: 92, passed: true },
-      { name: "Browser & Application Hardening", score: 91, passed: true },
+      { name: "Encryption & Transport Security", score: 95, passed: true, explanation: "TLS 1.3 enforced, HSTS preloaded, valid certificates" },
+      { name: "Email Spoofing & Phishing Protection", score: 78, passed: false, explanation: "DMARC policy set to quarantine rather than reject" },
+      { name: "Exposed Assets & Misconfigurations", score: 92, passed: true, explanation: "No critical exposed assets; minor configuration warnings" },
+      { name: "Browser & Application Hardening", score: 91, passed: true, explanation: "Strong CSP and security headers in place" },
     ],
     findings: [
       {
         id: 1,
         severity: "medium",
-        confidence: "high",
         title: "Email Authentication - DMARC Policy Not Enforced",
-        description: "The domain's DMARC policy is set to 'quarantine' rather than 'reject'. This allows some spoofed emails to potentially reach recipient inboxes.",
         remediation: "Update your DMARC policy to 'p=reject' to instruct receiving mail servers to reject emails that fail authentication. This prevents spoofing attacks from reaching your customers' inboxes.",
+        description: "The domain's DMARC policy is set to 'quarantine' rather than 'reject'. This allows some spoofed emails to potentially reach recipient inboxes.",
+        explanation: "DMARC 'reject' is the strongest policy; 'quarantine' still permits some delivery. The choice depends on your mail flow tolerance.",
         evidence: "Email headers from sent emails indicate DMARC policy is 'quarantine'. Authentication checks show SPF and DKIM pass, but DMARC is not enforced.",
       },
       {
         id: 2,
         severity: "low",
-        confidence: "high",
         title: "HTTP Strict Transport Security (HSTS) Missing",
-        description: "The website does not implement HSTS, which means some visitors might initially connect over HTTP before being redirected to HTTPS.",
         remediation: "Add the Strict-Transport-Security header with a max-age of at least 31536000 seconds (1 year) to ensure all connections are made over HTTPS.",
+        description: "The website does not implement HSTS, which means some visitors might initially connect over HTTP before being redirected to HTTPS.",
         evidence: "HTTP security header scan shows no Strict-Transport-Security header present in responses.",
       },
       {
         id: 3,
         severity: "info",
-        confidence: "high",
         title: "Content Security Policy Weak",
-        description: "The Content Security Policy header is present but has overly permissive directives that could be tightened.",
         remediation: "Review and tighten CSP directives to remove unnecessary 'unsafe-inline' and 'unsafe-eval' keywords, restricting JavaScript execution to trusted sources only.",
-        evidence: "Security header scan shows CSP policy is present but could be tightened: default-src 'self'; script-src 'self' 'unsafe-inline'",
+        description: "The Content Security Policy header is present but has overly permissive directives that could be tightened.",
+        evidence: "CSP header present: default-src 'self'; script-src 'self' 'unsafe-inline' www.google-analytics.com",
       },
     ],
+    scoreExplanation:
+      "The overall score of 87/100 is calculated as the weighted average of all assessed categories. The Email Spoofing category (78) pulls down the average, while strong performance in Encryption (95) and Exposure Prevention (92) raises it. Grade B reflects strong security posture with one area requiring attention.",
   };
 
   return (
@@ -81,6 +84,9 @@ export default function SampleReportPage() {
                 <p className="text-muted-foreground text-sm">
                   <span className="font-medium">Assessment Date:</span> {sampleData.assessmentDate}
                 </p>
+                <p className="text-muted-foreground text-sm">
+                  <span className="font-medium">Overall Score:</span> {sampleData.overallScore} / 100
+                </p>
               </div>
               <div className="text-right">
                 <div className="bg-background p-4 rounded-lg border border-border inline-block">
@@ -107,6 +113,7 @@ export default function SampleReportPage() {
                     <div className="text-xs text-muted-foreground">
                       {cat.passed ? 'Passed' : 'Review Required'}
                     </div>
+                    <span className="text-xs explanation-text">{cat.explanation}</span>
                   </div>
                   <span className="text-lg font-bold">{cat.score}/100</span>
                 </div>
@@ -127,7 +134,7 @@ export default function SampleReportPage() {
                       finding.severity === 'medium' ? 'bg-amber-500/20 text-amber-600 border-amber-500/30' :
                       'bg-blue-500/20 text-blue-600 border-blue-500/30'
                     }`}>
-                      {finding.severity.charAt(0).toUpperCase()}
+                      {finding.severity}
                     </span>
                     <div className="flex-1">
                       <h3 className="font-bold text-foreground text-sm">{finding.title}</h3>
@@ -135,6 +142,7 @@ export default function SampleReportPage() {
                       <div className="mt-2">
                         <h4 className="text-xs font-medium text-muted-foreground mb-1">Remediation:</h4>
                         <p className="text-xs text-muted-foreground">{finding.remediation}</p>
+                        {finding.explanation && <p className="text-xs text-muted-foreground mt-1"><strong>Understanding:</strong> {finding.explanation}</p>}
                       </div>
                       <div className="mt-2">
                         <h4 className="text-xs font-medium text-muted-foreground mb-1">Evidence:</h4>
@@ -145,6 +153,12 @@ export default function SampleReportPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Score Methodology */}
+          <div className="bg-accent/5 border border-border p-6 rounded-lg mt-6">
+            <h3 className="text-sm font-medium text-foreground mb-3 uppercase tracking-wider">Score Methodology</h3>
+            <p className="text-muted-foreground text-sm">{sampleData.scoreExplanation}</p>
           </div>
 
           {/* Sample Certificate Preview */}
@@ -168,10 +182,21 @@ export default function SampleReportPage() {
             </div>
           </div>
 
-          <div className="text-center pt-4">
-            <Link href="/" className="text-sm text-muted-foreground hover:text-primary hover:underline">
-              ← Back to Homepage
+          {/* Request Access CTA */}
+          <div className="bg-accent/5 border border-border p-6 rounded-lg mt-6">
+            <h3 className="text-xl font-bold mb-3 text-foreground">Ready to benchmark your domain?</h3>
+            <p className="text-muted-foreground text-sm mb-3">
+              Discover your external security posture and receive actionable guidance to strengthen customer confidence.
+            </p>
+            <Link
+              href="/request-access"
+              className="block text-center bg-emerald-500 text-emerald-50 font-bold py-3 rounded hover:bg-emerald-400 transition-colors"
+            >
+              Request Access
             </Link>
+            <p className="text-xs text-muted-foreground mt-1">
+              No credit card required.
+            </p>
           </div>
         </div>
       </main>

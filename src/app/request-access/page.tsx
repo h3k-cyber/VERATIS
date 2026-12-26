@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { createBrowserClient } from '@supabase/ssr';
-import { Analytics } from '../../components/analytics-initializer';
 
 function createClient() {
   return createBrowserClient(
@@ -16,13 +15,6 @@ export default function RequestAccessPage() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // Track page view
-  useEffect(() => {
-    if (Analytics.isEnabled()) {
-      Analytics.pageView('/request-access');
-    }
-  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -59,23 +51,8 @@ export default function RequestAccessPage() {
     } else {
       setSubmitted(true);
       setLoading(false);
-      // Track successful submission
-      if (Analytics.isEnabled()) {
-        Analytics.track('request_access_submitted', {
-          page_path: '/request-access'
-        });
-      }
     }
   }
-
-  const handleRequestAccessClick = () => {
-    if (Analytics.isEnabled()) {
-      Analytics.track('request_access_click', {
-        cta_location: 'request-access-page-hero',
-        page_path: window.location.pathname
-      });
-    }
-  };
 
   if (submitted) {
     return (
@@ -174,7 +151,6 @@ export default function RequestAccessPage() {
           <button
             type="submit"
             disabled={loading}
-            onClick={handleRequestAccessClick}
             className="w-full bg-primary text-primary-foreground font-medium py-3 px-4 rounded-md hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             {loading ? 'Submitting...' : 'Submit Request'}
