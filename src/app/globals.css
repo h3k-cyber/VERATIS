@@ -22,7 +22,7 @@
     --background: 210 40% 98%; /* #F8FAFC */
     --foreground: 222 47% 11%; /* #0F172A */
     --primary: 175 77% 26%; /* #0F766E */
-    --primary-foreground: 222 47% 11%; /* #0F172A */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
     --muted: 214 32% 91%; /* #E2E8F0 */
     --muted-foreground: 215 19% 35%; /* #475569 */
     --border: 214 32% 91%; /* #E2E8F0 */

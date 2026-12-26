@@ -34,7 +34,7 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold tracking-tight text-foreground leading-[1.1] text-balance">
-                Build customer trust with <span className="text-primary underline decoration-primary/30 underline-offset-8">verifiable website security</span>.
+                Build customer trust with <strong className="text-primary font-bold">verifiable website security</strong>.
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-[640px]">
