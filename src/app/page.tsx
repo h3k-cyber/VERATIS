@@ -22,40 +22,47 @@ export default function HomePage() {
       </header>
 
       {/* Hero Section */}
-      <section className="flex-1 flex flex-col items-center justify-center px-4">
-        <div className="space-y-8 max-w-[800px] text-left">
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
-            <div>
-              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
+      <section className="flex-1 flex flex-col items-center justify-center px-4 py-12 md:py-24">
+        <div className="space-y-8 max-w-[1000px] text-left">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="reveal reveal-left">
+              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-balance">
                 Build customer trust with verifiable website security.
               </h1>
-              <p className="text-lg text-muted-foreground md:text-xl">
+              <p className="mt-6 text-lg text-muted-foreground md:text-xl leading-relaxed">
                 Security you can verify. Trust your customers can see. Automated weekly external security assessments, plain-English remediation guidance and verifiable security badges built for growing businesses — no enterprise security team required.
               </p>
-              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <Link
-                  className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   href="/request-access"
                 >
                   Request Access
                 </Link>
                 <Link
-                  className="inline-flex h-12 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-background px-8 text-sm font-bold transition-all hover:bg-muted active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   href="/sample-report"
                 >
                   View a Sample Report & Grade
                 </Link>
               </div>
             </div>
-            <div className="hidden lg:block">
-              <div className="bg-[#0a0e1a] rounded-2xl p-6 md:p-8 lg:p-10 relative overflow-hidden">
-                <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#080d17] to-[#0d1522] opacity-5"></div>
+            <div className="hidden lg:block reveal reveal-right stagger-1">
+              <div className="bg-surface-elevated rounded-2xl p-8 md:p-10 relative overflow-hidden border border-border hover-lift">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-50"></div>
                 <div className="relative z-10 text-center">
-                  <div className="inline-flex items-center justify-center rounded-full bg-[#1dedca]/20 w-20 h-20 mb-4">
-                    <span className="text-2xl font-bold [color_4]">V</span>
+                  <div className="inline-flex items-center justify-center rounded-full bg-primary/10 w-24 h-24 mb-6 border border-primary/20 shadow-inner">
+                    <span className="text-3xl font-bold text-primary">V</span>
                   </div>
-                  <p className="text-sm text-[#6b7280] mb-2">Sample Assessment</p>
-                  <p className="text-sm text-[#6b7280]">Grade: B • 87/100</p>
+                  <div className="space-y-2">
+                    <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest">Sample Assessment</p>
+                    <p className="text-2xl font-bold text-foreground">Grade: B • 87/100</p>
+                    <div className="flex justify-center gap-1 mt-4">
+                      <div className="w-2 h-2 rounded-full bg-primary"></div>
+                      <div className="w-2 h-2 rounded-full bg-primary opacity-50"></div>
+                      <div className="w-2 h-2 rounded-full bg-primary opacity-20"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -64,35 +71,35 @@ export default function HomePage() {
       </section>
 
       {/* Customer Trust Section */}
-      <section className="w-full py-12 md:py-24 bg-[#0f111a]">
-        <div className="container px-4 md:px-6 max-w-2xl mx-auto">
-          <div className="text-center space-y-6">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Don't let a lack of trust cost you customers.</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+      <section className="w-full py-16 md:py-32 bg-navy">
+        <div className="container px-4 md:px-6 max-w-4xl mx-auto">
+          <div className="text-center space-y-6 mb-12 reveal reveal-up">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">Don't let a lack of trust cost you customers.</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Your website may be secure. But how would your customers know? Without visible and verifiable security assurances, customers may hesitate before sharing personal information, making purchases, or conducting business online.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="bg-[#111d2c] p-4 rounded-lg border-border">
-              <h3 className="font-semibold text-foreground mb-2">Without VERATIS</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2"><span className="font-medium text-primary">•</span><span>Security efforts customers cannot easily verify</span></li>
-                <li className="flex items-start gap-2"><span className="font-medium text-primary">•</span><span>Potentially undetected external security risks</span></li>
-                <li className="flex items-start gap-2"><span className="font-medium text-primary">•</span><span>Unverifiable trust claims</span></li>
-                <li className="flex items-start gap-2"><span className="font-medium text-primary">•</span><span>Potential customer hesitation</span></li>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="bg-background/40 p-6 rounded-xl border border-border/50 reveal reveal-left stagger-1 hover:border-primary/30 transition-colors">
+              <h3 className="font-bold text-lg text-foreground mb-4">Without VERATIS</h3>
+              <ul className="space-y-3 text-sm text-muted-foreground">
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Security efforts customers cannot easily verify</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Potentially undetected external security risks</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Unverifiable trust claims</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Potential customer hesitation</span></li>
               </ul>
             </div>
-            <div className="bg-[#111d2c] p-4 rounded-lg border-border">
-              <h3 className="font-semibold text-foreground mb-2">With VERATIS</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2"><span className="font-medium text-primary">✓</span><span>Recurring external security assessments</span></li>
-                <li className="flex items-start gap-2"><span className="font-medium text-primary">✓</span><span>Actionable remediation guidance</span></li>
-                <li className="flex items-start gap-2"><span className="font-medium text-primary">✓</span><span>Publicly verifiable security credentials</span></li>
-                <li className="flex items-start gap-2"><span className="font-medium text-primary">✓</span><span>Greater transparency and customer confidence</span></li>
+            <div className="bg-background/40 p-6 rounded-xl border border-border/50 reveal reveal-right stagger-1 hover:border-primary/30 transition-colors">
+              <h3 className="font-bold text-lg text-foreground mb-4">With VERATIS</h3>
+              <ul className="space-y-3 text-sm text-muted-foreground">
+                <li className="flex items-start gap-3"><span className="text-emerald font-bold">✓</span><span>Recurring external security assessments</span></li>
+                <li className="flex items-start gap-3"><span className="text-emerald font-bold">✓</span><span>Actionable remediation guidance</span></li>
+                <li className="flex items-start gap-3"><span className="text-emerald font-bold">✓</span><span>Publicly verifiable security credentials</span></li>
+                <li className="flex items-start gap-3"><span className="text-emerald font-bold">✓</span><span>Greater transparency and customer confidence</span></li>
               </ul>
             </div>
           </div>
-          <p className="text-center text-lg text-muted-foreground mt-4">Turn security into customer confidence.</p>
+          <p className="text-center text-xl font-medium text-primary mt-12 reveal reveal-up stagger-2">Turn security into customer confidence.</p>
         </div>
       </section>
 
