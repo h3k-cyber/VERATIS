@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import HeroVisualization from '@/components/HeroVisualization';
 
 export const metadata = {
   title: "VERATIS | Build customer trust with verifiable website security",
@@ -22,49 +23,48 @@ export default function HomePage() {
       </header>
 
       {/* Hero Section */}
-      <section className="flex-1 flex flex-col items-center justify-center px-4 py-12 md:py-24">
-        <div className="space-y-8 max-w-[1000px] text-left">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="reveal reveal-left">
-              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-balance">
-                Build customer trust with verifiable website security.
+      <section className="flex-1 flex flex-col items-center justify-center px-4 py-16 md:py-32">
+        <div className="w-full max-w-[1280px] mx-auto">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Text Column (~55% -> col-span-7) */}
+            <div className="lg:col-span-7 reveal reveal-left space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase">
+                <span className="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+                Digital Security for Everyone
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold tracking-tight text-foreground leading-[1.1] text-balance">
+                Build customer trust with <span className="text-primary underline decoration-primary/30 underline-offset-8">verifiable website security</span>.
               </h1>
-              <p className="mt-6 text-lg text-muted-foreground md:text-xl leading-relaxed">
+
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-[640px]">
                 Security you can verify. Trust your customers can see. Automated weekly external security assessments, plain-English remediation guidance and verifiable security badges built for growing businesses — no enterprise security team required.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+
+              <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <div className="flex flex-col">
+                  <Link
+                    className="inline-flex h-14 items-center justify-center rounded-xl bg-primary px-8 text-base font-bold text-primary-foreground shadow-xl shadow-primary/20 transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-center"
+                    href="/request-access"
+                  >
+                    Request Access
+                  </Link>
+                  <span className="text-xs text-muted-foreground mt-2 text-center sm:text-left">
+                    No credit card required.
+                  </span>
+                </div>
                 <Link
-                  className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  href="/request-access"
-                >
-                  Request Access
-                </Link>
-                <Link
-                  className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-background px-8 text-sm font-bold transition-all hover:bg-muted active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="inline-flex h-14 items-center justify-center rounded-xl border border-border bg-surface-elevated px-8 text-base font-bold text-foreground transition-all hover:bg-muted hover:border-primary/40 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-center"
                   href="/sample-report"
                 >
                   View a Sample Report & Grade
                 </Link>
               </div>
             </div>
-            <div className="hidden lg:block reveal reveal-right stagger-1">
-              <div className="bg-surface-elevated rounded-2xl p-8 md:p-10 relative overflow-hidden border border-border hover-lift">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-50"></div>
-                <div className="relative z-10 text-center">
-                  <div className="inline-flex items-center justify-center rounded-full bg-primary/10 w-24 h-24 mb-6 border border-primary/20 shadow-inner">
-                    <span className="text-3xl font-bold text-primary">V</span>
-                  </div>
-                  <div className="space-y-2">
-                    <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest">Sample Assessment</p>
-                    <p className="text-2xl font-bold text-foreground">Grade: B • 87/100</p>
-                    <div className="flex justify-center gap-1 mt-4">
-                      <div className="w-2 h-2 rounded-full bg-primary"></div>
-                      <div className="w-2 h-2 rounded-full bg-primary opacity-50"></div>
-                      <div className="w-2 h-2 rounded-full bg-primary opacity-20"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+
+            {/* Visual Column (~45% -> col-span-5) */}
+            <div className="lg:col-span-5 reveal reveal-right stagger-1">
+              <HeroVisualization />
             </div>
           </div>
         </div>
@@ -104,37 +104,37 @@ export default function HomePage() {
       </section>
 
       {/* Intelligence at the Core */}
-      <section className="w-full py-12 md:py-24 bg-[#0a0e1a]">
+      <section className="w-full py-16 md:py-32 bg-background">
         <div className="container px-4 md:px-6 max-w-6xl">
-          <div className="text-center space-y-6 mb-16">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Intelligence at the Core</h2>
+          <div className="text-center space-y-6 mb-16 reveal reveal-up">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">Intelligence at the Core</h2>
             <p className="mx-auto max-w-2xl text-muted-foreground text-lg">
               Behind VERATIS is an intelligent security architecture designed to combine coordinated assessment, contextual memory and transparent verification.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="p-6 rounded-xl bg-[#0f111a] relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
-                <span className="text-6xl font-bold uppercase tracking-tighter text-primary/10">METIS</span>
+          <div className="grid gap-8 md:grid-cols-2">
+            <div className="p-8 rounded-2xl bg-surface-elevated border border-border relative overflow-hidden group hover-lift reveal reveal-left stagger-1">
+              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <span className="text-7xl font-bold uppercase tracking-tighter text-primary">METIS</span>
               </div>
-              <h3 className="text-2xl font-bold text-primary">METIS</h3>
-              <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Automated Security Assessment Engine</p>
-              <p className="text-muted-foreground">METIS coordinates VERATIS's external security assessment workflows, turning observable security signals into structured findings and actionable assessment results.</p>
-              <ul className="grid grid-cols-2 gap-2 text-xs font-medium text-muted-foreground pt-4">
+              <h3 className="text-3xl font-bold text-primary mb-1">METIS</h3>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4">Automated Security Assessment Engine</p>
+              <p className="text-muted-foreground leading-relaxed mb-6">METIS coordinates VERATIS's external security assessment workflows, turning observable security signals into structured findings and actionable assessment results.</p>
+              <ul className="grid grid-cols-2 gap-3 text-xs font-semibold text-muted-foreground pt-4 border-t border-border/50">
                 <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Recurring assessments</li>
                 <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Evidence-based validation</li>
                 <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Actionable findings</li>
                 <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Consistent results</li>
               </ul>
             </div>
-            <div className="p-6 rounded-xl bg-[#0f111a] relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
-                <span className="text-6xl font-bold uppercase tracking-tighter text-primary/10">CORTEX</span>
+            <div className="p-8 rounded-2xl bg-surface-elevated border border-border relative overflow-hidden group hover-lift reveal reveal-right stagger-1">
+              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <span className="text-7xl font-bold uppercase tracking-tighter text-primary">CORTEX</span>
               </div>
-              <h3 className="text-2xl font-bold text-primary">CORTEX</h3>
-              <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Continuous Learning & Adaptive Intelligence</p>
-              <p className="text-muted-foreground">CORTEX helps VERATIS build intelligence from completed assessments, retaining validated observations and remediation insights so previous experience can inform future assessments.</p>
-              <ul className="grid grid-cols-2 gap-2 text-xs font-medium text-muted-foreground pt-4">
+              <h3 className="text-3xl font-bold text-primary mb-1">CORTEX</h3>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4">Continuous Learning & Adaptive Intelligence</p>
+              <p className="text-muted-foreground leading-relaxed mb-6">CORTEX helps VERATIS build intelligence from completed assessments, retaining validated observations and remediation insights so previous experience can inform future assessments.</p>
+              <ul className="grid grid-cols-2 gap-3 text-xs font-semibold text-muted-foreground pt-4 border-t border-border/50">
                 <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Historical context</li>
                 <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Knowledge reuse</li>
                 <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Baseline comparison</li>
@@ -142,67 +142,71 @@ export default function HomePage() {
               </ul>
             </div>
           </div>
-          <div className="mt-6 text-center">
-            <Link className="text-sm font-semibold text-primary hover:underline underline-offset-4" href="/technology">
-              Learn more about our technology →
+          <div className="mt-12 text-center reveal reveal-up stagger-2">
+            <Link className="text-sm font-semibold text-primary hover:underline underline-offset-4 inline-flex items-center gap-1" href="/technology">
+              Learn more about our technology <span>→</span>
             </Link>
           </div>
         </div>
       </section>
 
       {/* Sample Report / Certificate Preview */}
-      <section className="w-full py-12 md:py-24 bg-[#0f111a]">
+      <section className="w-full py-16 md:py-24 bg-navy">
         <div className="container px-4 md:px-6 max-w-6xl mx-auto">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="group bg-[#0f111a] p-6 rounded-lg border border-border hover:shadow-lg transition-shadow">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">View Sample Report</h2>
-              <p className="text-muted-foreground mb-4">
-                See a realistic demonstration of a VERATIS security assessment report with findings, grades and remediation guidance.
-              </p>
-              <span className="text-primary font-medium">View Sample Report →</span>
-            </div>
-            <div className="group bg-[#0f111a] p-6 rounded-lg border border-border hover:shadow-lg transition-shadow">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">View Sample Certificate</h2>
-              <p className="text-muted-foreground mb-4">
-                See how VERATIS verification badges appear in practice and how customers can verify authenticity.
-              </p>
-              <span className="text-primary font-medium">View Sample Certificate →</span>
-            </div>
+          <div className="grid gap-8 md:grid-cols-2">
+            <Link href="/sample-report" className="block group">
+              <div className="h-full bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/50 transition-all hover-lift reveal reveal-left stagger-1">
+                <h2 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">View Sample Report</h2>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  See a realistic demonstration of a VERATIS security assessment report with findings, grades and remediation guidance.
+                </p>
+                <span className="text-primary font-bold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">View Sample Report →</span>
+              </div>
+            </Link>
+            <Link href="/sample-certificate" className="block group">
+              <div className="h-full bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/50 transition-all hover-lift reveal reveal-right stagger-1">
+                <h2 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">View Sample Certificate</h2>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  See how VERATIS verification badges appear in practice and how customers can verify authenticity.
+                </p>
+                <span className="text-primary font-bold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">View Sample Certificate →</span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* What We Check Every Week */}
-      <section className="w-full py-12 md:py-24 bg-[#0a0e1a]">
+      <section className="w-full py-16 md:py-32 bg-background">
         <div className="container px-4 md:px-6 max-w-6xl">
-          <div className="text-center space-y-6 mb-12">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">What We Check Every Week</h2>
+          <div className="text-center space-y-6 mb-12 reveal reveal-up">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">What We Check Every Week</h2>
             <p className="mx-auto max-w-2xl text-muted-foreground text-lg">
               VERATIS assesses your authorized public-facing infrastructure from an external security perspective.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="bg-[#0d1522] p-4 rounded-lg border-border">
-              <h3 className="font-semibold text-foreground mb-3">Encryption & Transport Security</h3>
-              <p className="text-sm text-muted-foreground">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/40 transition-all reveal reveal-left stagger-1">
+              <h3 className="font-bold text-lg text-foreground mb-3">Encryption & Transport Security</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 VERATIS checks SSL/TLS certificate validity, HTTPS enforcement, and transport encryption configuration to protect information in transit.
               </p>
             </div>
-            <div className="bg-[#0d1522] p-4 rounded-lg border-border">
-              <h3 className="font-semibold text-foreground mb-3">Email Spoofing & Phishing Protection</h3>
-              <p className="text-sm text-muted-foreground">
+            <div className="bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/40 transition-all reveal reveal-right stagger-1">
+              <h3 className="font-bold text-lg text-foreground mb-3">Email Spoofing & Phishing Protection</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 We assess SPF, DKIM, and DMARC configurations to reduce the risk of email spoofing and impersonation attacks.
               </p>
             </div>
-            <div className="bg-[#0d1522] p-4 rounded-lg border-border">
-              <h3 className="font-semibold text-foreground mb-3">Exposed Assets & Misconfigurations</h3>
-              <p className="text-sm text-muted-foreground">
+            <div className="bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/40 transition-all reveal reveal-left stagger-2">
+              <h3 className="font-bold text-lg text-foreground mb-3">Exposed Assets & Misconfigurations</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 We identify unintentionally exposed public resources, configuration weaknesses, and externally visible infrastructure risks.
               </p>
             </div>
-            <div className="bg-[#0d1522] p-4 rounded-lg border-border">
-              <h3 className="font-semibold text-foreground mb-3">Browser & Application Hardening</h3>
-              <p className="text-sm text-muted-foreground">
+            <div className="bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/40 transition-all reveal reveal-right stagger-2">
+              <h3 className="font-bold text-lg text-foreground mb-3">Browser & Application Hardening</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 We check Content Security Policy, HSTS, X-Frame-Options, and other HTTP security headers to evaluate your external security posture.
               </p>
             </div>
@@ -211,106 +215,116 @@ export default function HomePage() {
       </section>
 
       {/* Transparent Security Grading */}
-      <section className="w-full py-12 md:py-24 bg-[#10151f]">
+      <section className="w-full py-16 md:py-32 bg-navy">
         <div className="container px-4 md:px-6 max-w-6xl">
-          <h2 className="text-3xl font-bold text-center mb-8 text-foreground">How Your Security Grade Works</h2>
-          <div className="overflow-x-auto">
-            <table className="min-w-full rounded-lg border-border">
+          <h2 className="text-3xl font-bold text-center mb-12 text-foreground sm:text-4xl md:text-5xl reveal reveal-up">How Your Security Grade Works</h2>
+          <div className="overflow-x-auto reveal reveal-up stagger-1">
+            <table className="min-w-full rounded-2xl overflow-hidden border border-border">
               <thead>
-                <tr className="bg-[#151d2c]">
-                  <th className="px-6 py-3 text-left font-semibold text-foreground">Grade</th>
-                  <th className="px-6 py-3 text-left font-semibold text-foreground">Meaning</th>
-                  <th className="px-6 py-3 text-left font-semibold text-foreground">Badge Eligibility</th>
+                <tr className="bg-surface-elevated">
+                  <th className="px-6 py-4 text-left font-bold text-foreground">Grade</th>
+                  <th className="px-6 py-4 text-left font-bold text-foreground">Meaning</th>
+                  <th className="px-6 py-4 text-left font-bold text-foreground">Badge Eligibility</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr className="border-t border-border">
-                  <td className="px-6 py-3 font-bold text-emerald-600">A / A+</td>
-                  <td className="px-6 py-3 text-muted-foreground">Meets applicable high-grade criteria, with no detected disqualifying high-severity findings within the assessed scope.</td>
-                  <td className="px-6 py-3">Eligible</td>
+              <tbody className="bg-background/40">
+                <tr className="border-t border-border hover:bg-background/60 transition-colors">
+                  <td className="px-6 py-4 font-bold text-emerald">A / A+</td>
+                  <td className="px-6 py-4 text-muted-foreground">Meets applicable high-grade criteria, with no detected disqualifying high-severity findings within the assessed scope.</td>
+                  <td className="px-6 py-4 font-semibold text-emerald">Eligible</td>
                 </tr>
-                <tr className="border-t border-border bg-[#151d2c]">
-                  <td className="px-6 py-3 font-bold text-emerald-500">B</td>
-                  <td className="px-6 py-3 text-muted-foreground">Meets minimum verification criteria but has identified improvement opportunities.</td>
-                  <td className="px-6 py-3">Eligible where permitted by policy</td>
+                <tr className="border-t border-border bg-surface-elevated/30 hover:bg-surface-elevated/50 transition-colors">
+                  <td className="px-6 py-4 font-bold text-primary">B</td>
+                  <td className="px-6 py-4 text-muted-foreground">Meets minimum verification criteria but has identified improvement opportunities.</td>
+                  <td className="px-6 py-4 font-semibold text-primary">Eligible where permitted</td>
                 </tr>
-                <tr className="border-t border-border">
-                  <td className="px-6 py-3 font-bold text-amber-500">C or Lower</td>
-                  <td className="px-6 py-3 text-muted-foreground">Does not meet applicable verification requirements.</td>
-                  <td className="px-6 py-3">Not eligible or suspended</td>
+                <tr className="border-t border-border hover:bg-background/60 transition-colors">
+                  <td className="px-6 py-4 font-bold text-orange-500">C or Lower</td>
+                  <td className="px-6 py-4 text-muted-foreground">Does not meet applicable verification requirements.</td>
+                  <td className="px-6 py-4 font-semibold text-muted-foreground">Not eligible</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground text-center max-w-2xl">
+          <p className="mt-8 text-sm text-muted-foreground text-center max-w-2xl mx-auto reveal reveal-up stagger-2">
             A high grade indicates strong security posture assessment results, not the absence of all vulnerabilities. Grades are based on verified findings within the assessment scope at the time of evaluation.
           </p>
         </div>
       </section>
 
       {/* Evidence-Based Validation */}
-      <section className="w-full py-12 md:py-24 bg-[#121a28]">
-        <div className="container px-4 md:px-6 max-w-4xl">
-          <h2 className="text-3xl font-bold text-center mb-8 text-foreground">Evidence-Based Validation</h2>
-          <p className="text-muted-foreground text-lg text-center mb-6">
+      <section className="w-full py-16 md:py-32 bg-background">
+        <div className="container px-4 md:px-6 max-w-5xl">
+          <h2 className="text-3xl font-bold text-center mb-12 text-foreground sm:text-4xl reveal reveal-up">Evidence-Based Validation</h2>
+          <p className="text-muted-foreground text-lg text-center mb-12 reveal reveal-up stagger-1">
             VERATIS uses multiple validation mechanisms to reduce false positives:
           </p>
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="bg-[#141d24] p-4 rounded-lg border-border">
-              <h3 className="font-bold mb-3">Evidence Requirements</h3>
-              <p className="text-sm text-muted-foreground">Each finding requires supporting evidence from our assessment. We distinguish between observations, possible issues, and confirmed findings.</p>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="bg-surface-elevated p-8 rounded-2xl border border-border hover-lift reveal reveal-left stagger-1">
+              <h3 className="font-bold text-xl mb-4 text-foreground">Evidence Requirements</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Each finding requires supporting evidence from our assessment. We distinguish between observations, possible issues, and confirmed findings.</p>
             </div>
-            <div className="bg-[#141d24] p-4 rounded-lg border-border">
-              <h3 className="font-bold mb-3">Confidence Levels</h3>
-              <p className="text-sm text-muted-foreground">Findings include confidence ratings to help you understand the reliability of each assessment result.</p>
+            <div className="bg-surface-elevated p-8 rounded-2xl border border-border hover-lift reveal reveal-right stagger-1">
+              <h3 className="font-bold text-xl mb-4 text-foreground">Confidence Levels</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Findings include confidence ratings to help you understand the reliability of each assessment result.</p>
             </div>
-            <div className="bg-[#141d24] p-4 rounded-lg border-border">
-              <h3 className="font-bold mb-3">Historical Comparison</h3>
-              <p className="text-sm text-muted-foreground">CORTEX enables baseline comparison, helping you see whether security posture is improving or degrading over time.</p>
+            <div className="bg-surface-elevated p-8 rounded-2xl border border-border hover-lift reveal reveal-left stagger-2">
+              <h3 className="font-bold text-xl mb-4 text-foreground">Historical Comparison</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">CORTEX enables baseline comparison, helping you see whether security posture is improving or degrading over time.</p>
             </div>
-            <div className="bg-[#141d24] p-4 rounded-lg border-border">
-              <h3 className="font-bold mb-3">Cross-Checking</h3>
-              <p className="text-sm text-muted-foreground">Multiple validation mechanisms help ensure findings are real and not false alarms.</p>
+            <div className="bg-surface-elevated p-8 rounded-2xl border border-border hover-lift reveal reveal-right stagger-2">
+              <h3 className="font-bold text-xl mb-4 text-foreground">Cross-Checking</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Multiple validation mechanisms help ensure findings are real and not false alarms.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Pricing */}
-      <section className="w-full py-12 md:py-24 bg-[#161d29]">
+      <section className="w-full py-16 md:py-32 bg-navy">
         <div className="container px-4 md:px-6 max-w-4xl text-center">
-          <h2 className="text-3xl font-bold mb-4 text-foreground">Simple, Transparent Pricing</h2>
-          <p className="text-muted-foreground text-lg mb-8">
+          <h2 className="text-3xl font-bold mb-4 text-foreground sm:text-4xl reveal reveal-up">Simple, Transparent Pricing</h2>
+          <p className="text-muted-foreground text-lg mb-12 reveal reveal-up stagger-1">
             Professional security verification and continuous monitoring for growing businesses.
           </p>
-          <div className="max-w-md mx-auto bg-[#1a2434] border-border p-8 rounded-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-primary/20 text-primary/50 text-xs font-bold px-3 py-1 rounded-bl">
+          <div className="max-w-md mx-auto bg-surface-elevated border border-primary/20 p-8 rounded-2xl relative overflow-hidden shadow-2xl reveal reveal-up stagger-2 hover-lift">
+            <div className="absolute top-0 right-0 bg-primary/20 text-primary text-[10px] font-black px-4 py-1 rounded-bl-xl tracking-tighter uppercase">
               POPULAR
             </div>
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-foreground">Standard Plan</h3>
-              <p className="text-muted-foreground text-sm mt-1">For small e-commerce and SaaS companies.</p>
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-2xl font-bold text-foreground">Standard Plan</h3>
+                <p className="text-muted-foreground text-sm mt-1">For small e-commerce and SaaS companies.</p>
+              </div>
               <div className="flex items-baseline justify-center">
-                <span className="text-4xl font-bold text-primary">₹1,000</span>
+                <span className="text-5xl font-bold text-primary">₹1,000</span>
                 <span className="text-muted-foreground ml-2">/ month</span>
               </div>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-center">✓ Weekly security assessments</li>
-                <li className="flex items-center">✓ Transparent scoring &amp; grade</li>
-                <li className="flex items-center">Eligibility for a publicly verifiable VERATIS security badge.</li>
-                <li className="text-xs text-muted-foreground">
-                  Verification badges are awarded only when the assessed website meets VERATIS's defined security requirements. Subscription payment does not guarantee verification.
+              <ul className="space-y-4 text-sm text-muted-foreground text-left py-6 border-y border-border/50">
+                <li className="flex items-center gap-3">
+                  <span className="text-primary font-bold">✓</span>
+                  <span>Weekly security assessments</span>
                 </li>
-                <li className="flex items-center">✓ Clear remediation guidance</li>
-                <li className="flex items-center">✓ Dedicated support</li>
+                <li className="flex items-center gap-3">
+                  <span className="text-primary font-bold">✓</span>
+                  <span>Transparent scoring &amp; grade</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-primary font-bold">✓</span>
+                  <span>Eligibility for a publicly verifiable VERATIS security badge</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="text-primary font-bold">✓</span>
+                  <span>Clear remediation guidance</span>
+                </li>
               </ul>
               <Link
                 href="/request-access"
-                className="block text-center bg-primary text-primary-foreground font-bold py-3 rounded hover:bg-primary/90 transition-colors"
+                className="block w-full text-center bg-primary text-primary-foreground font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 active:scale-[0.98] transition-all"
               >
                 Request Access
               </Link>
-              <p className="text-xs text-muted-foreground mt-2 text-center">
+              <p className="text-xs text-muted-foreground mt-4 text-center">
                 No credit card required.
               </p>
             </div>
@@ -319,55 +333,79 @@ export default function HomePage() {
       </section>
 
       {/* Frequently Asked Questions */}
-      <section className="w-full py-12 md:py-24 bg-[#1a2130]">
-        <div className="container px-4 md:px-6 max-w-4xl">
-          <h2 className="text-3xl font-bold text-center mb-8 text-foreground">Frequently Asked Questions</h2>
-          <div className="grid gap-6">
-            <details className="bg-[#1e2535] p-4 rounded-lg border-border">
-              <summary className="font-medium text-foreground cursor-pointer">What does VERATIS assess?</summary>
-              <p className="mt-2 text-muted-foreground text-sm">
+      <section className="w-full py-16 md:py-32 bg-background">
+        <div className="container px-4 md:px-6 max-w-3xl">
+          <h2 className="text-3xl font-bold text-center mb-12 text-foreground sm:text-4xl reveal reveal-up">Frequently Asked Questions</h2>
+          <div className="grid gap-4 reveal reveal-up stagger-1">
+            <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
+              <summary className="font-bold text-foreground cursor-pointer list-none flex justify-between items-center group-open:mb-4">
+                What does VERATIS assess?
+                <span className="text-primary transition-transform group-open:rotate-180">↓</span>
+              </summary>
+              <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
                 VERATIS assesses your public-facing infrastructure from an external security perspective. We check SSL/TLS configuration, email authentication (SPF/DKIM/DMARC), exposed assets, security headers, and other observable security configurations.
               </p>
             </details>
-            <details className="bg-[#1e2535] p-4 rounded-lg border-border">
-              <summary className="font-medium text-foreground cursor-pointer">Who is VERATIS designed for?</summary>
-              <p className="mt-2 text-muted-foreground text-sm">
+            <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
+              <summary className="font-bold text-foreground cursor-pointer list-none flex justify-between items-center group-open:mb-4">
+                Who is VERATIS designed for?
+                <span className="text-primary transition-transform group-open:rotate-180">↓</span>
+              </summary>
+              <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
                 VERATIS is built for growing businesses - e-commerce sites, SaaS companies, and other organizations that need continuous external security monitoring without the complexity of enterprise security teams.
               </p>
             </details>
-            <details className="bg-[color_21] p-4 rounded-lg border border-border">
-              <summary className="font-medium text-foreground cursor-pointer">How frequently are assessments performed?</summary>
-              <p className="mt-2 text-muted-foreground text-sm">
+            <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
+              <summary className="font-bold text-foreground cursor-pointer list-none flex justify-between items-center group-open:mb-4">
+                How frequently are assessments performed?
+                <span className="text-primary transition-transform group-open:rotate-180">↓</span>
+              </summary>
+              <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
                 Assessments are performed weekly for active subscriptions. The verification badge reflects the latest assessment results and is automatically updated based on ongoing monitoring.
               </p>
             </details>
-            <details className="bg-[color_21] p-4 rounded-lg border border-border">
-              <summary className="font-medium text-foreground cursor-pointer">What does the verification badge mean?</summary>
-              <p className="mt-2 text-muted-foreground text-sm">
+            <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
+              <summary className="font-bold text-foreground cursor-pointer list-none flex justify-between items-center group-open:mb-4">
+                What does the verification badge mean?
+                <span className="text-primary transition-transform group-open:rotate-180">↓</span>
+              </summary>
+              <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
                 The VERATIS Verified badge indicates that your domain met our predefined security assessment criteria at the time of evaluation. You can verify the badge's authenticity by clicking it or visiting veratis.tech/verify/[code].
               </p>
             </details>
-            <details className="bg-[color_21] p-4 rounded-lg border border-border">
-              <summary className="font-medium text-foreground cursor-pointer">Does verification guarantee complete security?</summary>
-              <p className="mt-2 text-muted-foreground text-sm">
+            <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
+              <summary className="font-bold text-foreground cursor-pointer list-none flex justify-between items-center group-open:mb-4">
+                Does verification guarantee complete security?
+                <span className="text-primary transition-transform group-open:rotate-180">↓</span>
+              </summary>
+              <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
                 No. VERATIS verification does not guarantee immunity from cyber threats or undiscovered vulnerabilities. It confirms that specific assessed criteria were met at the time of evaluation. Security is an ongoing process.
               </p>
             </details>
-            <details className="bg-[color_21] p-4 rounded-lg border border-border">
-              <summary className="font-medium text-foreground cursor-pointer">Does assessment require internal server access?</summary>
-              <p className="mt-2 text-muted-foreground text-sm">
+            <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
+              <summary className="font-bold text-foreground cursor-pointer list-none flex justify-between items-center group-open:mb-4">
+                Does assessment require internal server access?
+                <span className="text-primary transition-transform group-open:rotate-180">↓</span>
+              </summary>
+              <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
                 No. VERATIS conducts external security assessments only. We test from the public internet perspective without requiring VPN access, internal credentials, or agent installations on your servers.
               </p>
             </details>
-            <details className="bg-[color_21] p-4 rounded-lg border border-border">
-              <summary className="font-medium text-foreground cursor-pointer">What happens after requesting access?</summary>
-              <p className="mt-2 text-muted-foreground text-sm">
+            <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
+              <summary className="font-bold text-foreground cursor-pointer list-none flex justify-between items-center group-open:mb-4">
+                What happens after requesting access?
+                <span className="text-primary transition-transform group-open:rotate-180">↓</span>
+              </summary>
+              <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
                 Our team will review your application and contact you via email once approved. You'll gain access to our platform where you can manage your assessed domains, view assessment results, and download verification badges.
               </p>
             </details>
-            <details className="bg-[color_21] p-4 rounded-lg border border-border">
-              <summary className="font-medium text-foreground cursor-pointer">What happens if my website fails verification?</summary>
-              <p className="mt-2 text-muted-foreground text-sm">
+            <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
+              <summary className="font-bold text-foreground cursor-pointer list-none flex justify-between items-center group-open:mb-4">
+                What happens if my website fails verification?
+                <span className="text-primary transition-transform group-open:rotate-180">↓</span>
+              </summary>
+              <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
                 If your website does not meet the verification criteria, you'll receive detailed findings and remediation guidance. You can address the issues and request reassessment at any time. Verification status is automatically updated upon reassessment.
               </p>
             </details>
@@ -376,21 +414,23 @@ export default function HomePage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="w-full py-12 md:py-24 bg-[#1a2130] border-t border-border">
+      <section className="w-full py-16 md:py-32 bg-navy border-t border-border">
         <div className="container px-4 md:px-6 text-center">
-          <h2 className="text-3xl font-bold mb-4 text-foreground">Ready to benchmark your domain?</h2>
-          <p className="text-muted-foreground text-lg mb-6">
+          <h2 className="text-3xl font-bold mb-6 text-foreground sm:text-4xl md:text-5xl reveal reveal-up">Ready to benchmark your domain?</h2>
+          <p className="text-muted-foreground text-lg mb-10 max-w-2xl mx-auto reveal reveal-up stagger-1">
             Discover your external security posture and receive actionable guidance to strengthen customer confidence.
           </p>
-          <Link
-            href="/request-access"
-            className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            Request Access
-          </Link>
-          <p className="mt-2 text-sm text-muted-foreground">
-            No credit card required.
-          </p>
+          <div className="reveal reveal-up stagger-2">
+            <Link
+              href="/request-access"
+              className="inline-flex h-14 items-center justify-center rounded-xl bg-primary px-10 text-base font-bold text-primary-foreground shadow-xl shadow-primary/20 transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Request Access
+            </Link>
+            <p className="mt-4 text-sm text-muted-foreground">
+              No credit card required.
+            </p>
+          </div>
         </div>
       </section>
 
