@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import HeroVisualization from '@/components/HeroVisualization';
 import ProductShowcase from '@/components/ProductShowcase';
+import ScrollRevealProvider from '@/components/ScrollReveal';
 
 export const metadata = {
   title: "VERATIS | Build customer trust with verifiable website security",
@@ -9,7 +10,8 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
+    <ScrollRevealProvider>
+      <div className="flex flex-col min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="px-4 lg:px-6 h-16 flex items-center border-b border-border bg-background/50 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <Link href="/" className="flex items-center justify-center">
@@ -284,9 +286,6 @@ export default function HomePage() {
             Professional security verification and continuous monitoring for growing businesses.
           </p>
           <div className="max-w-md mx-auto bg-surface-elevated border border-primary/20 p-8 rounded-2xl relative overflow-hidden shadow-2xl reveal reveal-up stagger-2 hover-lift">
-            <div className="absolute top-0 right-0 bg-primary/20 text-primary text-[10px] font-black px-4 py-1 rounded-bl-xl tracking-tighter uppercase">
-              POPULAR
-            </div>
             <div className="space-y-6">
               <div>
                 <h3 className="text-2xl font-bold text-foreground">Standard Plan</h3>
@@ -366,7 +365,7 @@ export default function HomePage() {
                 <span className="text-primary transition-transform group-open:rotate-180">↓</span>
               </summary>
               <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
-                The VERATIS Verified badge indicates that your domain met our predefined security assessment criteria at the time of evaluation. You can verify the badge's authenticity by clicking it or visiting veratis.tech/verify/[code].
+                The VERATIS Verified badge indicates that your domain met our predefined security assessment criteria at the time of evaluation. You can verify the badge's authenticity by clicking it or visiting veratis-tech.vercel.app/verify/[code].
               </p>
             </details>
             <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
@@ -444,5 +443,6 @@ export default function HomePage() {
         </nav>
       </footer>
     </div>
+    </ScrollRevealProvider>
   );
 }

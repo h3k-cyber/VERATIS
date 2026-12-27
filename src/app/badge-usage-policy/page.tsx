@@ -68,7 +68,7 @@ export default function BadgeUsagePolicyPage() {
           <div className="bg-accent/5 border border-border p-6 rounded-lg">
             <h2 className="text-xl font-bold mb-4 text-foreground">5. Badge Authenticity</h2>
             <p className="text-muted-foreground text-sm">
-              Static badge images can be copied. Authenticity is verified through the official VERATIS verification system. Visitors should verify badges by clicking them or visiting veratis.tech/verify/[code]. The verification page confirms the domain matches the website being visited.
+              Static badge images can be copied. Authenticity is verified through the official VERATIS verification system. Visitors should verify badges by clicking them or visiting veratis-tech.vercel.app/verify/[code]. The verification page confirms the domain matches the website being visited.
             </p>
           </div>
         </div>

@@ -5,6 +5,8 @@ Allow: /technology
 Allow: /methodology
 Allow: /pricing
 Allow: /request-access
+Allow: /sample-report
+Allow: /sample-certificate
 Allow: /terms
 Allow: /privacy
 Allow: /verification-policy
@@ -14,7 +16,6 @@ Disallow: /dashboard
 Disallow: /login
 Disallow: /api/
 Disallow: /auth/
-Disallow: /_next/
 
 Sitemap: https://veratis-tech.vercel.app/sitemap.xml
 `;

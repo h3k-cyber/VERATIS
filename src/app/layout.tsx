@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     siteName: "VERATIS",
     images: [
       {
-        url: "https://veratis-tech.vercel.app/og-image.png",
+        url: "https://veratis-tech.vercel.app/og-image.svg",
         width: 1200,
         height: 630,
         alt: "VERATIS - Digital Security for Everyone",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "VERATIS | Build customer trust with verifiable website security",
     description: "Automated weekly external security assessments, plain-English remediation guidance and verifiable security badges built for growing businesses.",
-    images: ["https://veratis-tech.vercel.app/og-image.png"],
+    images: ["https://veratis-tech.vercel.app/og-image.svg"],
   },
 };
 
@@ -38,9 +38,6 @@ const OrganizationJsonLd = () => (
         "@type": "Organization",
         "name": "VERATIS",
         "url": "https://veratis-tech.vercel.app",
-        "sameAs": [
-          "https://veratis.tech",
-        ],
         "logo": "https://veratis-tech.vercel.app/og-image.png",
         "description": "Digital Security for Everyone. VERATIS provides continuous security monitoring and verification for small businesses.",
       }),
