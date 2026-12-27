@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HeroVisualization from '@/components/HeroVisualization';
+import ProductShowcase from '@/components/ProductShowcase';
 
 export const metadata = {
   title: "VERATIS | Build customer trust with verifiable website security",
@@ -150,31 +151,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Sample Report / Certificate Preview */}
-      <section className="w-full py-16 md:py-24 bg-navy">
-        <div className="container px-4 md:px-6 max-w-6xl mx-auto">
-          <div className="grid gap-8 md:grid-cols-2">
-            <Link href="/sample-report" className="block group">
-              <div className="h-full bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/50 transition-all hover-lift reveal reveal-left stagger-1">
-                <h2 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">View Sample Report</h2>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  See a realistic demonstration of a VERATIS security assessment report with findings, grades and remediation guidance.
-                </p>
-                <span className="text-primary font-bold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">View Sample Report →</span>
-              </div>
-            </Link>
-            <Link href="/sample-certificate" className="block group">
-              <div className="h-full bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/50 transition-all hover-lift reveal reveal-right stagger-1">
-                <h2 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">View Sample Certificate</h2>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  See how VERATIS verification badges appear in practice and how customers can verify authenticity.
-                </p>
-                <span className="text-primary font-bold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">View Sample Certificate →</span>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Product Showcase - Sample Report & Certificate */}
+      <ProductShowcase />
 
       {/* What We Check Every Week */}
       <section className="w-full py-16 md:py-32 bg-background">
