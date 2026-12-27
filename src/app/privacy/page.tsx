@@ -83,15 +83,11 @@ export default function PrivacyPage() {
           </div>
 
           <div className="bg-accent/5 border border-border p-6 rounded-lg">
-            <h2 className="text-xl font-bold mb-4 text-foreground">8. Analytics and Privacy Preferences</h2>
+            <h2 className="text-xl font-bold mb-4 text-foreground">8. Analytics</h2>
             <p className="text-muted-foreground text-sm">
-              We use optional analytics to understand how visitors use VERATIS and improve our website.
-              You can manage your analytics preferences at any time using the privacy preferences link
-              in the footer of any page, or by clicking "Change my choices" in the consent banner.
-            </p>
-            <p className="text-muted-foreground text-sm mt-2">
-              <strong>Analytics Data We Collect:</strong> Page views, button clicks, and form submissions.
-              We do not collect personal information, email addresses, or sensitive data through analytics.
+              VERATIS does not use analytics or tracking services on this website. We do not place
+              cookies or tracking pixels for marketing, analytics, or behavioral analysis purposes.
+              Access to the platform uses standard authentication protocols through our integrated services.
             </p>
           </div>
         </div>
