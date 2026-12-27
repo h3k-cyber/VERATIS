@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function SampleReportPage() {
   const sampleData = {
-    domain: "example-store.com",
+    domain: "example.com",
     assessmentDate: "December 20, 2026",
     overallScore: 87,
     grade: "B",

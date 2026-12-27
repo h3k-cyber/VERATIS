@@ -37,7 +37,7 @@ export default function ProductShowcase() {
                     </div>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-background border border-border text-xs font-mono text-muted-foreground">
-                    example-store.com
+                    example.com
                   </span>
                 </div>
 
