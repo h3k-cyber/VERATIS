@@ -368,7 +368,7 @@ export default function HomePage() {
                 <span className="text-primary transition-transform group-open:rotate-180">↓</span>
               </summary>
               <p className="text-muted-foreground text-sm leading-relaxed border-t border-border/50 pt-4">
-                The VERATIS Verified badge indicates that your domain met our predefined security assessment criteria at the time of evaluation. You can verify the badge's authenticity by clicking it or visiting veratis.tech/verify/[code].
+                The VERATIS Verified badge indicates that your domain met our predefined security assessment criteria at the time of evaluation. You can verify the badge's authenticity by clicking it or visiting veratis-tech.vercel.app/verify/[code].
               </p>
             </details>
             <details className="bg-surface-elevated p-5 rounded-xl border border-border group transition-all">
