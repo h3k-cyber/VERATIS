@@ -6,7 +6,6 @@ export const metadata = {
 };
 
 export default function SampleReportPage() {
-  // Sample assessment data (fictional)
   const sampleData = {
     domain: "example-store.com",
     assessmentDate: "December 20, 2026",
@@ -50,10 +49,19 @@ export default function SampleReportPage() {
       "The overall score of 87/100 is calculated as the weighted average of all assessed categories. The Email Spoofing category (78) pulls down the average, while strong performance in Encryption (95) and Exposure Prevention (92) raises it. Grade B reflects strong security posture with one area requiring attention.",
   };
 
+  const severityStyles = {
+    critical: "bg-error/10 text-error border-error/30",
+    high: "bg-error/10 text-error border-error/30",
+    medium: "bg-warning/10 text-warning border-warning/30",
+    low: "bg-primary/10 text-primary border-primary/30",
+    info: "bg-muted text-muted-foreground border-border",
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <header className="px-4 lg:px-6 h-16 flex items-center border-b border-border bg-background/50 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <Link href="/" className="flex items-center justify-center font-bold text-xl tracking-tighter uppercase text-primary">
+          <span className="text-2xl font-bold mr-2">V</span>
           Veratis
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6">
@@ -65,89 +73,87 @@ export default function SampleReportPage() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-12 max-w-4xl">
-        <div className="space-y-8">
+        <div className="space-y-10">
           <div className="text-center space-y-4">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Sample Security Report</h1>
             <p className="text-muted-foreground text-lg">
-              Demonstration data — fictional domain and findings. This shows the format and quality of VERATIS assessment reports.
+              Demonstration Data — Fictional domain and findings showing the professional format and quality of VERATIS assessment reports.
             </p>
           </div>
 
-          {/* Header */}
-          <div className="bg-accent/5 border border-border p-6 rounded-lg">
-            <div className="flex justify-between items-start flex-wrap gap-4">
-              <div>
-                <h2 className="text-xl font-bold text-foreground">Assessment Summary</h2>
-                <p className="text-muted-foreground text-sm mt-1">
-                  <span className="font-medium">Domain:</span> example-store.com (fictional)
+          {/* Assessment Summary Card */}
+          <div className="bg-surface-elevated border border-border p-8 rounded-3xl shadow-xl">
+            <div className="flex justify-between items-start flex-wrap gap-6">
+              <div className="space-y-2">
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground block">Assessment Overview</span>
+                <h2 className="text-2xl font-bold text-foreground font-mono">{sampleData.domain}</h2>
+                <p className="text-muted-foreground text-sm">
+                  <span className="font-medium text-foreground">Assessment Date:</span> {sampleData.assessmentDate}
                 </p>
                 <p className="text-muted-foreground text-sm">
-                  <span className="font-medium">Assessment Date:</span> {sampleData.assessmentDate}
-                </p>
-                <p className="text-muted-foreground text-sm">
-                  <span className="font-medium">Overall Score:</span> {sampleData.overallScore} / 100
+                  <span className="font-medium text-foreground">Scope:</span> External public-facing infrastructure &amp; endpoints
                 </p>
               </div>
-              <div className="text-right">
-                <div className="bg-background p-4 rounded-lg border border-border inline-block">
-                  <div className="text-xs text-muted-foreground mb-1">Overall Score</div>
-                  <div className="text-3xl font-bold text-emerald-400">{sampleData.overallScore} / 100</div>
+              <div className="flex items-center gap-6 bg-background/50 p-6 rounded-2xl border border-border">
+                <div className="text-center">
+                  <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Score</div>
+                  <div className="text-3xl font-black text-primary">{sampleData.overallScore} <span className="text-xs font-normal text-muted-foreground">/ 100</span></div>
                 </div>
-                <div className="mt-2 inline-block">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-emerald-500/20 text-emerald-600 border border-emerald-500/30">
-                    Grade: {sampleData.grade}
-                  </span>
+                <div className="h-10 w-px bg-border"></div>
+                <div className="text-center">
+                  <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Grade</div>
+                  <div className="text-3xl font-black text-primary">{sampleData.grade}</div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Categories */}
-          <div className="bg-accent/5 border border-border p-6 rounded-lg">
-            <h2 className="text-xl font-bold mb-4 text-foreground">Security Categories</h2>
-            <div className="space-y-3">
+          <div className="bg-surface-elevated border border-border p-8 rounded-3xl shadow-xl">
+            <h2 className="text-xl font-bold mb-6 text-foreground">Security Categories</h2>
+            <div className="grid gap-4 md:grid-cols-2">
               {sampleData.categories.map((cat) => (
-                <div key={cat.name} className="flex justify-between items-center bg-background p-3 rounded border border-border">
-                  <div>
-                    <span className="font-medium text-foreground">{cat.name}</span>
-                    <div className="text-xs text-muted-foreground">
-                      {cat.passed ? 'Passed' : 'Review Required'}
-                    </div>
-                    <span className="text-xs explanation-text">{cat.explanation}</span>
+                <div key={cat.name} className="bg-background/40 p-5 rounded-2xl border border-border/60 flex flex-col justify-between space-y-3">
+                  <div className="flex justify-between items-start">
+                    <span className="font-bold text-foreground text-sm">{cat.name}</span>
+                    <span className="text-lg font-black text-primary">{cat.score}<span className="text-xs text-muted-foreground">/100</span></span>
                   </div>
-                  <span className="text-lg font-bold">{cat.score}/100</span>
+                  <div className="space-y-1">
+                    <div className="text-xs text-muted-foreground">{cat.explanation}</div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-primary">
+                      {cat.passed ? '✓ Controls Satisfied' : '⚠️ Action Required'}
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Findings */}
-          <div className="bg-accent/5 border border-border p-6 rounded-lg">
-            <h2 className="text-xl font-bold mb-4 text-foreground">Findings</h2>
-            <div className="space-y-4">
+          <div className="bg-surface-elevated border border-border p-8 rounded-3xl shadow-xl">
+            <h2 className="text-xl font-bold mb-6 text-foreground">Detailed Findings</h2>
+            <div className="space-y-6">
               {sampleData.findings.map((finding) => (
-                <div key={finding.id} className="bg-background p-4 rounded-lg border border-border">
-                  <div className="flex items-start gap-3">
-                    <span className={`px-2 py-0.5 rounded text-xs font-medium border ${
-                      finding.severity === 'critical' ? 'bg-red-500/20 text-red-600 border-red-500/30' :
-                      finding.severity === 'high' ? 'bg-orange-500/20 text-orange-600 border-orange-500/30' :
-                      finding.severity === 'medium' ? 'bg-amber-500/20 text-amber-600 border-amber-500/30' :
-                      'bg-blue-500/20 text-blue-600 border-blue-500/30'
-                    }`}>
-                      {finding.severity}
-                    </span>
-                    <div className="flex-1">
-                      <h3 className="font-bold text-foreground text-sm">{finding.title}</h3>
-                      <p className="text-sm text-muted-foreground mt-1">{finding.description}</p>
-                      <div className="mt-2">
-                        <h4 className="text-xs font-medium text-muted-foreground mb-1">Remediation:</h4>
-                        <p className="text-xs text-muted-foreground">{finding.remediation}</p>
-                        {finding.explanation && <p className="text-xs text-muted-foreground mt-1"><strong>Understanding:</strong> {finding.explanation}</p>}
-                      </div>
-                      <div className="mt-2">
-                        <h4 className="text-xs font-medium text-muted-foreground mb-1">Evidence:</h4>
-                        <p className="text-xs text-muted-foreground"><span className="font-mono bg-accent/5 px-1 rounded">{finding.evidence}</span></p>
-                      </div>
+                <div key={finding.id} className="bg-background/40 p-6 rounded-2xl border border-border/60 space-y-4">
+                  <div className="flex items-start justify-between flex-wrap gap-3">
+                    <div className="space-y-1">
+                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider border ${severityStyles[finding.severity as keyof typeof severityStyles]}`}>
+                        {finding.severity} Severity
+                      </span>
+                      <h3 className="text-lg font-bold text-foreground">{finding.title}</h3>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-muted-foreground leading-relaxed">{finding.description}</p>
+
+                  <div className="grid md:grid-cols-2 gap-4 pt-4 border-t border-border/50 text-xs">
+                    <div className="space-y-1.5 bg-surface-elevated p-4 rounded-xl border border-border">
+                      <h4 className="font-bold text-foreground uppercase tracking-wider text-[10px]">Remediation Guidance</h4>
+                      <p className="text-muted-foreground leading-relaxed">{finding.remediation}</p>
+                    </div>
+                    <div className="space-y-1.5 bg-surface-elevated p-4 rounded-xl border border-border">
+                      <h4 className="font-bold text-foreground uppercase tracking-wider text-[10px]">Supporting Evidence</h4>
+                      <p className="font-mono text-muted-foreground text-[11px] bg-background/50 p-2 rounded border border-border">{finding.evidence}</p>
                     </div>
                   </div>
                 </div>
@@ -156,47 +162,28 @@ export default function SampleReportPage() {
           </div>
 
           {/* Score Methodology */}
-          <div className="bg-accent/5 border border-border p-6 rounded-lg mt-6">
-            <h3 className="text-sm font-medium text-foreground mb-3 uppercase tracking-wider">Score Methodology</h3>
-            <p className="text-muted-foreground text-sm">{sampleData.scoreExplanation}</p>
-          </div>
-
-          {/* Sample Certificate Preview */}
-          <div className="bg-accent/5 border border-border p-6 rounded-lg">
-            <h2 className="text-xl font-bold mb-4 text-foreground">Sample Verification Badge</h2>
-            <div className="bg-background p-6 rounded-lg border border-border text-center">
-              <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-4 inline-block">
-                <div className="text-xs text-emerald-600 font-bold mb-2">VERATIS Verified Security Badge</div>
-                <div className="border-2 border-emerald-500 rounded-full w-16 h-16 flex items-center justify-center mb-2">
-                  <span className="text-2xl font-bold text-emerald-500">V</span>
-                </div>
-                <div className="text-lg font-bold text-foreground mb-1">example-store.com</div>
-                <div className="text-sm text-muted-foreground mb-3">VERATIS Verified • Grade: B</div>
-                <Link
-                  href="/sample-certificate"
-                  className="inline-block bg-emerald-500 text-emerald-50 px-4 py-2 rounded text-sm font-medium hover:bg-emerald-400 transition-colors"
-                >
-                  View Full Certificate
-                </Link>
-              </div>
-            </div>
+          <div className="bg-surface-elevated border border-border p-8 rounded-3xl shadow-xl">
+            <h3 className="text-xs font-black text-muted-foreground mb-3 uppercase tracking-[0.2em]">Score Methodology</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">{sampleData.scoreExplanation}</p>
           </div>
 
           {/* Request Access CTA */}
-          <div className="bg-accent/5 border border-border p-6 rounded-lg mt-6">
-            <h3 className="text-xl font-bold mb-3 text-foreground">Ready to benchmark your domain?</h3>
-            <p className="text-muted-foreground text-sm mb-3">
+          <div className="bg-surface-elevated border border-primary/30 p-8 rounded-3xl shadow-xl text-center space-y-4">
+            <h3 className="text-2xl font-bold text-foreground">Ready to benchmark your domain?</h3>
+            <p className="text-muted-foreground text-sm max-w-lg mx-auto leading-relaxed">
               Discover your external security posture and receive actionable guidance to strengthen customer confidence.
             </p>
-            <Link
-              href="/request-access"
-              className="block text-center bg-emerald-500 text-emerald-50 font-bold py-3 rounded hover:bg-emerald-400 transition-colors"
-            >
-              Request Access
-            </Link>
-            <p className="text-xs text-muted-foreground mt-1">
-              No credit card required.
-            </p>
+            <div className="pt-2">
+              <Link
+                href="/request-access"
+                className="inline-flex h-14 items-center justify-center rounded-xl bg-primary px-10 text-base font-bold text-primary-foreground shadow-xl shadow-primary/20 hover:opacity-90 active:scale-95 transition-all"
+              >
+                Request Access
+              </Link>
+              <p className="text-xs text-muted-foreground mt-3">
+                No credit card required.
+              </p>
+            </div>
           </div>
         </div>
       </main>
@@ -205,9 +192,6 @@ export default function SampleReportPage() {
         <p className="text-xs text-muted-foreground">
           © 2026 VERATIS. All rights reserved.
         </p>
-        <Link href="/privacy#preferences" className="text-xs hover:underline hover:text-primary">
-          Privacy Preferences
-        </Link>
       </footer>
     </div>
   );

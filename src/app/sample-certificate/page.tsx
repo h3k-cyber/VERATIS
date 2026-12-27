@@ -8,7 +8,7 @@ export const metadata = {
 export default function SampleCertificatePage() {
   // Sample certificate data (fictional)
   const certificateData = {
-    domain: "example-store.com",
+    domain: "example.com",
     orgName: "Acme E-Commerce Ltd.",
     status: "verified",
     score: 87,
@@ -25,31 +25,20 @@ export default function SampleCertificatePage() {
     ],
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'verified': return 'bg-emerald-500/20 text-emerald-600 border-emerald-500/30';
-      case 'pending': return 'bg-amber-500/20 text-amber-600 border-amber-500/30';
-      case 'expired': return 'bg-orange-500/20 text-orange-600 border-orange-500/30';
-      case 'revoked': return 'bg-red-500/20 text-red-600 border-red-500/30';
-      default: return 'bg-gray-500/20 text-gray-600 border-gray-500/30';
-    }
-  };
-
-  // Certificate-specific status colors with proper contrast against navy background
-  const getCertificateStatusColor = (status: string) => {
-    switch (status) {
-      case 'verified': return 'bg-emerald-500/30 text-emerald-700 border-emerald-500/40';
-      case 'pending': return 'bg-amber-500/20 text-amber-700 border-amber-500/30';
-      case 'expired': return 'bg-orange-500/20 text-orange-700 border-orange-500/30';
-      case 'revoked': return 'bg-red-500/20 text-red-700 border-red-500/30';
-      default: return 'bg-gray-500/20 text-gray-400 border-gray-400/30';
-    }
+  // Status colors - cobalt blue for verified in light mode, silver in dark mode
+  const statusStyles = {
+    verified: "bg-primary/10 border-primary/30 text-primary",
+    pending: "bg-warning/10 border-warning/30 text-warning",
+    expired: "bg-muted border-border text-muted-foreground",
+    revoked: "bg-error/10 border-error/30 text-error",
   };
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
+      {/* Header */}
       <header className="px-4 lg:px-6 h-16 flex items-center border-b border-border bg-background/50 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <Link href="/" className="flex items-center justify-center font-bold text-xl tracking-tighter uppercase text-primary">
+          <span className="text-2xl font-bold mr-2">V</span>
           Veratis
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6">
@@ -60,6 +49,7 @@ export default function SampleCertificatePage() {
         </nav>
       </header>
 
+      {/* Certificate */}
       <main className="flex-1 container mx-auto px-4 py-12 max-w-2xl">
         <div className="space-y-8">
           <div className="text-center space-y-4">
@@ -69,132 +59,142 @@ export default function SampleCertificatePage() {
             </p>
           </div>
 
-          {/* Certificate */}
-          <div className="bg-background border border-border rounded-2xl overflow-hidden shadow-xl max-w-2xl mx-auto">
-            {/* Header */}
-            <div className="bg-emerald-500 p-6 text-center">
-              <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
-                <span className="text-3xl font-bold text-emerald-500">V</span>
+          {/* Premium Certificate Card */}
+          <div className="bg-surface-elevated border border-border rounded-3xl overflow-hidden shadow-xl max-w-2xl mx-auto">
+            {/* Header - Minimal Branding */}
+            <div className="border-b border-border/50 p-6 md:p-8 pt-8">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-lg">
+                    V
+                  </div>
+                  <div>
+                    <div className="text-sm text-muted-foreground font-medium">Verified by</div>
+                    <div className="text-xl font-bold text-foreground">VERATIS</div>
+                  </div>
+                </div>
+                <div className="hidden sm:block">
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider">Digital Security for Everyone</div>
+                </div>
               </div>
-              <div className="text-white/90 text-xs mb-1">VERATIS</div>
-              <div className="text-white/80 text-sm">Digital Security for Everyone</div>
             </div>
 
             <div className="p-6 md:p-8 lg:p-12">
-              {/* Main Content */}
-              <div className="flex flex-col md:flex-row justify-between items-start gap-6 mb-8">
-                <div>
-                  <span className="text-xs text-muted-foreground uppercase tracking-wider block mb-2">Official Security Record</span>
-                  <h1 className="text-2xl font-bold text-foreground mb-1">{certificateData.orgName}</h1>
-                  <p className="text-emerald-400 text-lg font-medium">{certificateData.domain}</p>
+              {/* Main Statement - Domain is Most Prominent */}
+              <div className="text-center mb-12">
+                <h2 className="text-4xl md:text-5xl font-bold text-foreground leading-tight mb-4">
+                  {certificateData.domain}
+                </h2>
+                <div className="text-center mb-8">
+                  <p className="text-xl font-semibold text-primary mb-2">
+                    Verified by VERATIS
+                  </p>
+                  <p className="text-lg text-muted-foreground max-w-md mx-auto leading-relaxed">
+                    This certificate confirms that the above domain met VERATIS's predefined external security assessment requirements at the time of verification.
+                  </p>
                 </div>
-                <div className={`px-4 py-2 rounded-full border ${getStatusColor(certificateData.status)}`}>
-                  <span className="text-sm font-bold uppercase tracking-wider">VERIFIED ACTIVE</span>
+
+                {/* Status Badge */}
+                <div className={`inline-block px-4 py-1.5 rounded-full ${statusStyles.verified} border`}>
+                  <span className="text-xs font-bold uppercase tracking-wider">VERIFIED ACTIVE</span>
                 </div>
               </div>
 
-              {/* Security Scores */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div className="bg-background p-4 rounded-lg border border-border">
-                  <div className="text-xs text-muted-foreground mb-1">Overall Score</div>
-                  <div className="text-2xl font-bold text-emerald-400">{certificateData.score} / 100</div>
-                </div>
-                <div className="bg-background p-4 rounded-lg border border-border">
-                  <div className="text-xs text-muted-foreground mb-1">Security Grade</div>
-                  <div className="text-2xl font-bold text-emerald-400">{certificateData.grade}</div>
-                </div>
-              </div>
-
-              {/* Certificate Details */}
-              <div className="bg-background/5 border border-border rounded-lg p-4 md:p-6 mb-8">
-                <h3 className="text-sm font-semibold text-muted-foreground mb-3 uppercase tracking-wider">Certificate Details</h3>
-                <div className="grid gap-3 text-sm">
-                  <div className="grid md:grid-cols-2 gap-4">
+              {/* Certificate Information */}
+              <div className="border-t border-border/50 pt-8 mb-10">
+                <div className="grid gap-6">
+                  <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <span className="text-muted-foreground">Verification Status:</span>
-                      <span className="text-foreground font-medium ml-2">Verified</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Organization</span>
+                      <span className="text-foreground font-medium">{certificateData.orgName}</span>
                     </div>
                     <div>
-                      <span className="text-muted-foreground">Verification Code:</span>
-                      <span className="text-emerald-400 font-mono ml-2 text-xs">{certificateData.verificationCode}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Verification Code</span>
+                      <span className="font-mono text-primary font-bold">{certificateData.verificationCode}</span>
                     </div>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid md:grid-cols-3 gap-6">
                     <div>
-                      <span className="text-muted-foreground">Issued On:</span>
-                      <span className="text-foreground ml-2">{certificateData.issuedAt}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Security Grade</span>
+                      <div className="text-3xl font-bold text-primary">{certificateData.grade}</div>
                     </div>
                     <div>
-                      <span className="text-muted-foreground">Valid Until:</span>
-                      <span className="text-foreground ml-2">{certificateData.expiresAt}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Overall Score</span>
+                      <div className="text-2xl font-bold text-foreground">{certificateData.score} / 100</div>
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Expires</span>
+                      <span className="text-foreground font-medium">{certificateData.expiresAt}</span>
                     </div>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <span className="text-muted-foreground">Last Assessment:</span>
-                      <span className="text-foreground ml-2">{certificateData.lastAssessment}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Issued On</span>
+                      <span className="text-foreground font-medium">{certificateData.issuedAt}</span>
                     </div>
                     <div>
-                      <span className="text-muted-foreground">Reassessment:</span>
-                      <span className="text-foreground ml-2">{certificateData.reassessmentFrequency}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Last Assessment</span>
+                      <span className="text-foreground font-medium">{certificateData.lastAssessment}</span>
                     </div>
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-3">Reassessment Frequency</span>
+                    <span className="text-primary font-medium">{certificateData.reassessmentFrequency}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Security Checks Passed */}
-              <div className="mb-8">
-                <h3 className="text-sm font-semibold text-muted-foreground mb-3 uppercase tracking-wider">Security Checks Passed</h3>
-                <div className="bg-background p-4 rounded-lg border border-border">
-                  <ul className="space-y-2">
-                    <li className="flex items-center gap-3">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                      <span className="text-sm">Encryption & Transport Security</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                      <span className="text-sm">Exposed Assets & Misconfigurations</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                      <span className="text-sm">Browser & Application Hardening</span>
-                    </li>
-                  </ul>
+              {/* Security Assessment Summary */}
+              <div className="mb-10">
+                <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">Security Checks Passed</h3>
+                <div className="space-y-3">
+                  {certificateData.categories.map((cat, idx) => (
+                    <div key={idx} className="flex items-center gap-3 p-3 bg-background/30 rounded-xl border border-border/30">
+                      <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
+                      <span className="text-sm text-foreground">{cat}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Disclaimer */}
+              {/* Mandatory Disclaimer */}
               <div className="border-t border-border pt-6">
-                <div className="text-xs text-muted-foreground/70 text-center space-y-2">
+                <div className="text-xs text-muted-foreground/70 text-center space-y-2 max-w-2xl mx-auto">
                   <p>
-                    <span className="block mb-2">⚠️ Important:</span>
+                    <span className="block mb-2 font-bold">Important:</span>
                   </p>
-                  <p className="mb-2">
-                    The VERATIS Verified badge confirms that the assessed domain met VERATIS's predefined security assessment criteria at the time of evaluation.
-                    It does not guarantee immunity from cyber threats, undiscovered vulnerabilities or future security incidents.
+                  <p className="leading-relaxed">
+                    VERATIS verification indicates that the assessed domain met predefined security assessment requirements at the time of evaluation.
+                    It does not guarantee immunity from cyber threats, vulnerabilities, data breaches, or future security incidents.
                   </p>
-                  <p className="text-muted-foreground/60">
+                  <p className="text-muted-foreground/50">
                     This certificate expires on {certificateData.expiresAt} and will be automatically suspended if security standards decline.
                   </p>
                 </div>
               </div>
 
-              <div className="text-center pt-4">
+              {/* Certificate Footer */}
+              <div className="flex justify-between items-center pt-6 mt-6 border-t border-border/30">
+                <div className="flex items-center gap-2">
+                  <div className="text-xs text-muted-foreground font-medium">
+                    Verified by VERATIS • {new Date().getFullYear()}
+                  </div>
+                </div>
                 <Link
                   href="/methodology"
                   className="text-sm text-primary hover:underline underline-offset-4"
                 >
-                  Learn about our assessment methodology →
+                  Learn about our methodology →
                 </Link>
               </div>
             </div>
           </div>
 
           {/* Badge Verification Note */}
-          <div className="bg-accent/5 border border-border rounded-lg p-6">
+          <div className="bg-background/30 border border-border rounded-xl p-6">
             <h3 className="text-lg font-bold mb-3 text-foreground">About VERATIS Badges</h3>
             <p className="text-muted-foreground text-sm mb-3">
-              VERATIS verification badges can be displayed on your website to demonstrate your security posture to customers. Here's how verification works:
+              VERATIS verification badges can be displayed on your website to demonstrate your security posture to customers.
             </p>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
@@ -224,7 +224,8 @@ export default function SampleCertificatePage() {
         </div>
       </main>
 
-      <footer className="py-6 border-t border-border px-4 md:px-6 flex flex-col sm:flex-row items-center bg-background">
+      {/* Footer */}
+      <footer className="py-6 border-t border-border px-4 md:px-6 flex flex-col sm:flex-row items-center">
         <p className="text-xs text-muted-foreground">
           © 2026 VERATIS. All rights reserved.
         </p>
