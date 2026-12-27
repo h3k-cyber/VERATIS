@@ -286,9 +286,6 @@ export default function HomePage() {
             Professional security verification and continuous monitoring for growing businesses.
           </p>
           <div className="max-w-md mx-auto bg-surface-elevated border border-primary/20 p-8 rounded-2xl relative overflow-hidden shadow-2xl reveal reveal-up stagger-2 hover-lift">
-            <div className="absolute top-0 right-0 bg-primary/20 text-primary text-[10px] font-black px-4 py-1 rounded-bl-xl tracking-tighter uppercase">
-              POPULAR
-            </div>
             <div className="space-y-6">
               <div>
                 <h3 className="text-2xl font-bold text-foreground">Standard Plan</h3>
