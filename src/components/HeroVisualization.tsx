@@ -14,8 +14,8 @@ export default function HeroVisualization() {
           <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground block mb-1">Demonstration Data</span>
           <span className="text-lg font-bold text-foreground font-mono">example.com</span>
         </div>
-        <div className="px-3 py-1.5 rounded-xl bg-emerald/10 border border-emerald/30 text-emerald text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse"></span>
+        <div className="px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/30 text-primary text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(var(--primary-rgb),0.4)] animate-pulse"></span>
           Verified Active
         </div>
       </div>
@@ -82,7 +82,7 @@ export default function HeroVisualization() {
       {/* Badge Preview footer */}
       <div className="relative z-10 pt-6 border-t border-border flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-emerald flex items-center justify-center text-white font-black text-lg shadow-lg shadow-emerald/20 border-2 border-white/20">V</div>
+          <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-black text-lg shadow-lg shadow-primary/20 border-2 border-white/20">V</div>
           <div>
             <div className="text-[10px] font-black uppercase tracking-widest text-foreground">VERATIS Verified</div>
             <div className="text-[9px] text-muted-foreground font-medium uppercase tracking-tighter">Continuous Monitoring Active</div>
@@ -90,7 +90,7 @@ export default function HeroVisualization() {
         </div>
         <Link
           href="/sample-certificate"
-          className="text-[10px] font-bold uppercase tracking-widest text-primary hover:text-emerald transition-colors px-3 py-1.5 rounded-lg border border-primary/20 hover:border-emerald/30 bg-primary/5"
+          className="text-[10px] font-bold uppercase tracking-widest text-primary hover:text-foreground transition-colors px-3 py-1.5 rounded-lg border border-primary/20 hover:border-foreground/30 bg-primary/5"
         >
           View Certificate
         </Link>

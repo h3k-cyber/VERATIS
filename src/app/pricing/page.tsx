@@ -35,16 +35,13 @@ export default function PricingPage() {
         </p>
 
         <div className="max-w-md w-full">
-          <div className="bg-accent/5 border border-border p-8 rounded-xl relative overflow-hidden space-y-6">
-            <div className="absolute top-0 right-0 bg-emerald-500 text-emerald-50 text-xs font-bold px-3 py-1 rounded-bl">
-              POPULAR
-            </div>
+          <div className="bg-surface-elevated border border-primary/20 p-8 rounded-2xl relative overflow-hidden shadow-xl space-y-6">
             <div>
               <h3 className="text-2xl font-bold text-foreground">Standard Plan</h3>
               <p className="text-muted-foreground text-sm mt-1">For small e-commerce and SaaS companies.</p>
             </div>
             <div className="flex items-baseline">
-              <span className="text-4xl font-bold text-emerald-400">₹1,000</span>
+              <span className="text-4xl font-bold text-primary">₹1,000</span>
               <span className="text-muted-foreground ml-2">/ month</span>
             </div>
             <ul className="space-y-3 text-sm text-muted-foreground">
@@ -59,7 +56,7 @@ export default function PricingPage() {
             </ul>
             <Link
               href="/request-access"
-              className="block text-center bg-emerald-500 text-emerald-50 font-bold py-3 rounded hover:bg-emerald-400 transition-colors"
+              className="block text-center bg-primary text-primary-foreground font-bold py-3 rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 transition-all"
             >
               Request Access
             </Link>

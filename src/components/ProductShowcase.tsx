@@ -89,13 +89,13 @@ export default function ProductShowcase() {
           {/* Sample Verification Certificate Preview Card */}
           <Link href="/sample-certificate" className="block group h-full">
             <div className="h-full bg-surface-elevated rounded-3xl p-8 border border-border group-hover:border-primary/50 transition-all hover-lift reveal reveal-right stagger-1 flex flex-col justify-between relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-emerald/10 to-transparent rounded-full blur-2xl -z-0 pointer-events-none"></div>
+              <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-2xl -z-0 pointer-events-none"></div>
 
               <div>
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-border pb-6 mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald/10 border border-emerald/30 flex items-center justify-center text-emerald font-bold text-xl">
+                    <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary font-bold text-xl">
                       🛡️
                     </div>
                     <div>
@@ -103,7 +103,7 @@ export default function ProductShowcase() {
                       <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">Verified Certificate</h3>
                     </div>
                   </div>
-                  <div className="px-3 py-1 rounded-full bg-emerald/10 border border-emerald/30 text-emerald text-xs font-black uppercase tracking-wider">
+                  <div className="px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-black uppercase tracking-wider">
                     Verified Active
                   </div>
                 </div>
@@ -124,7 +124,7 @@ export default function ProductShowcase() {
                   <div className="pt-3 border-t border-border/50 space-y-2">
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground block">Controls Validated Weekly</span>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <span className="w-2 h-2 rounded-full bg-emerald"></span>
+                      <span className="w-2 h-2 rounded-full bg-primary"></span>
                       <span>Encryption, Transport &amp; Headers</span>
                     </div>
                   </div>

@@ -58,7 +58,7 @@ export default function RequestAccessPage() {
     return (
       <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center px-4">
         <div className="max-w-md w-full bg-accent/5 border border-border p-8 rounded-lg text-center space-y-6">
-          <h1 className="text-3xl font-bold text-emerald-400">Request Received</h1>
+          <h1 className="text-3xl font-bold text-primary">Request Received</h1>
           <p className="text-muted-foreground">
             Thank you for your interest in VERATIS. Our team will review your application and contact you via email once approved.
           </p>

@@ -53,24 +53,26 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --background: 222 39% 7%; /* #0B0F19 */
-      --foreground: 210 55% 96%; /* #F1F5F9 */
-      --primary: 172 66% 50%; /* #2DD4BF */
-      --primary-foreground: 222 39% 7%; /* #0B0F19 */
-      --muted: 217 27% 22%; /* #293548 */
-      --muted-foreground: 214 20% 69%; /* #A1AEC0 */
-      --border: 217 27% 22%; /* #293548 */
-      --accent: 172 66% 50%; /* #2DD4BF */
-      --emerald: 161 84% 39%; /* #10B981 */
-      --navy: 219 36% 12%; /* #141C2B */
-      --navy-dark: 222 39% 4%; /* #0B0F19 */
-      --card: 219 36% 12%; /* #141C2B */
-      --surface: 222 39% 7%; /* #0B0F19 */
-      --surface-elevated: 219 36% 12%; /* #141C2B */
+      --background: 222 35% 8%; /* #0D111C - Midnight navy */
+      --foreground: 210 55% 96%; /* #F1F5F9 - White/Silver */
+      --primary: 210 55% 96%; /* #F1F5F9 - White/Silver accent */
+      --primary-foreground: 222 35% 8%; /* #0D111C - Dark text on white */
+      --primary-hover: 210 40% 98%;
+      --muted: 220 18% 25%; /* #343C4C - Dark borders */
+      --muted-foreground: 220 13% 69%; /* #A6ADBB - Silver text */
+      --border: 220 18% 25%; /* #343C4C */
+      --accent: 210 55% 96%; /* #F1F5F9 */
+      --emerald: 210 55% 96%; /* Neutralized to white for dark mode */
+      --navy: 222 35% 8%; /* #0D111C */
+      --navy-dark: 222 35% 5%;
+      --card: 222 31% 11%; /* #131824 - Elevated surface */
+      --surface: 222 35% 8%; /* #0D111C */
+      --surface-elevated: 222 31% 11%; /* #131824 */
+      --secondary-surface: 222 31% 11%;
 
       --text-primary: 210 55% 96%; /* #F1F5F9 */
-      --text-secondary: 214 20% 69%; /* #A1AEC0 */
-      --text-tertiary: 214 15% 55%; /* #718096 */
+      --text-secondary: 220 13% 69%; /* #A6ADBB */
+      --text-tertiary: 220 13% 55%;
     }
   }
 
