@@ -46,25 +46,25 @@ export default function ProductShowcase() {
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground block">Overall Assessment Score</span>
-                      <div className="text-2xl font-black text-emerald">87 <span className="text-xs font-normal text-muted-foreground">/ 100</span></div>
+                      <div className="text-2xl font-black text-primary">87 <span className="text-xs font-normal text-muted-foreground">/ 100</span></div>
                     </div>
                     <div className="text-right">
                       <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground block">Grade</span>
-                      <span className="text-xl font-black text-emerald">B (Eligible)</span>
+                      <span className="text-xl font-black text-primary">B (Eligible)</span>
                     </div>
                   </div>
 
-                  {/* Findings Summary */}
-                  <div className="grid grid-cols-3 gap-2 pt-3 border-t border-border/50 text-center">
-                    <div className="bg-surface-elevated p-2 rounded-xl border border-border">
-                      <span className="text-[9px] font-bold text-amber-500 uppercase block">1 Medium</span>
+                  {/* Finding Severity Summary */}
+                  <div className="pt-3 border-t border-border/50 grid grid-cols-3 gap-2 text-center">
+                    <div className="bg-background/30 p-2 rounded-xl border border-border">
+                      <span className="text-[9px] font-bold text-warning uppercase block">1 Medium</span>
                       <span className="text-[10px] text-muted-foreground">DMARC Policy</span>
                     </div>
-                    <div className="bg-surface-elevated p-2 rounded-xl border border-border">
+                    <div className="bg-background/30 p-2 rounded-xl border border-border">
                       <span className="text-[9px] font-bold text-blue-500 uppercase block">1 Low</span>
                       <span className="text-[10px] text-muted-foreground">HSTS Header</span>
                     </div>
-                    <div className="bg-surface-elevated p-2 rounded-xl border border-border">
+                    <div className="bg-background/30 p-2 rounded-xl border border-border">
                       <span className="text-[9px] font-bold text-muted-foreground uppercase block">1 Info</span>
                       <span className="text-[10px] text-muted-foreground">Tighten CSP</span>
                     </div>
@@ -115,7 +115,7 @@ export default function ProductShowcase() {
                       <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground block">Organization</span>
                       <div className="text-base font-bold text-foreground">Acme E-Commerce Ltd.</div>
                     </div>
-                    <div className="text-right font-mono text-xs text-emerald font-bold">
+                    <div className="text-right font-mono text-xs text-primary font-bold">
                       VERATIS-SEC-X7K9
                     </div>
                   </div>

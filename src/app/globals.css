@@ -19,24 +19,28 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%; /* #F8FAFC */
-    --foreground: 222 47% 11%; /* #0F172A */
-    --primary: 175 77% 26%; /* #0F766E */
+    --background: 215 92% 97%; /* #F5F7FC - Premium porcelain white */
+    --foreground: 220 16% 16%; /* #111827 - Midnight navy text */
+    --primary: 215 72% 40%; /* #3457D5 - Cobalt blue accent */
     --primary-foreground: 0 0% 100%; /* #FFFFFF */
-    --muted: 214 32% 91%; /* #E2E8F0 */
-    --muted-foreground: 215 19% 35%; /* #475569 */
-    --border: 214 32% 91%; /* #E2E8F0 */
-    --accent: 175 77% 26%; /* #0F766E */
-    --emerald: 162 94% 24%; /* #047857 */
-    --navy: 222 47% 11%; /* #0B0F19 */
-    --navy-dark: 222 47% 5%; /* #141C2B */
+    --primary-hover: 215 72% 33%; /* #2844B8 - Primary hover state */
+    --muted: 215 55% 90%; /* #DCE3EE - Soft border/tint */
+    --muted-foreground: 215 12% 52%; /* #64748B - Secondary text */
+    --border: 215 55% 90%; /* #DCE3EE */
+    --accent: 215 72% 40%; /* #3457D5 - Cobalt accent */
+    --emerald: 162 94% 24%; /* #047857 - Verification (preserved for dark mode) */
+    --navy: 220 12% 18%; /* #111827 - Midnight navy */
+    --navy-dark: 220 12% 8%; /* #0B0F19 - Dark mode navy */
     --card: 0 0% 100%;
-    --surface: 210 40% 98%; /* #F8FAFC */
+    --surface: 215 92% 97%; /* #F5F7FC */
     --surface-elevated: 0 0% 100%; /* #FFFFFF */
+    --secondary-surface: 215 90% 97%; /* #EAF0FA - Secondary surface */
+    --warning: 45 100% 54%; /* #D97706 - Amber warning */
+    --error: 0 84% 61%; /* #DC2626 - Red error */
 
-    --text-primary: 222 47% 11%; /* #0F172A */
-    --text-secondary: 215 19% 35%; /* #475569 */
-    --text-tertiary: 215 16% 47%; /* #6B7280 */
+    --text-primary: 220 16% 16%; /* #111827 - Midnight navy */
+    --text-secondary: 215 12% 52%; /* #64748B */
+    --text-tertiary: 215 12% 45%; /* #64748B - Muted tertiary */
   }
 
   @media (prefers-color-scheme: dark) {

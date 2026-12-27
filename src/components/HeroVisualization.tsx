@@ -6,7 +6,7 @@ import Link from 'next/link';
 export default function HeroVisualization() {
   return (
     <div className="bg-surface-elevated rounded-3xl p-6 md:p-8 relative overflow-hidden border border-border shadow-2xl hover-lift">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-emerald/5 rounded-full blur-3xl -z-0 pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl -z-0 pointer-events-none"></div>
 
       {/* Header of Card */}
       <div className="relative z-10 flex items-center justify-between border-b border-border pb-6 mb-6">
@@ -24,56 +24,56 @@ export default function HeroVisualization() {
       <div className="relative z-10 grid grid-cols-2 gap-4 mb-6">
         <div className="bg-background/50 p-4 rounded-2xl border border-border/60 backdrop-blur-sm">
           <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Overall Score</span>
-          <div className="text-3xl font-black text-emerald">87 <span className="text-sm font-medium text-muted-foreground">/100</span></div>
+          <div className="text-3xl font-black text-primary">87 <span className="text-sm font-medium text-muted-foreground">/100</span></div>
         </div>
         <div className="bg-background/50 p-4 rounded-2xl border border-border/60 backdrop-blur-sm">
           <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-1">Security Grade</span>
-          <div className="text-3xl font-black text-emerald">B</div>
+          <div className="text-3xl font-black text-primary">B</div>
         </div>
       </div>
 
       {/* Assessment Categories */}
       <div className="relative z-10 space-y-4 mb-6">
-        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground block">Weekly Assessment Coverage</span>
+        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground block">Weekly Assessment Categories</span>
 
         <div className="space-y-3">
           <div className="space-y-1.5">
             <div className="flex justify-between text-[10px] font-bold uppercase tracking-tighter">
               <span className="text-foreground/80">Encryption & Transport</span>
-              <span className="text-emerald">95%</span>
+              <span className="text-primary">95%</span>
             </div>
-            <div className="h-1.5 w-full bg-background rounded-full overflow-hidden border border-border/50">
-              <div className="h-full bg-emerald rounded-full w-[95%] transition-all duration-1000 ease-out delay-500"></div>
+            <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden border border-border/50">
+              <div className="h-full bg-primary rounded-full w-[95%] transition-all duration-1000 ease-out delay-500"></div>
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="flex justify-between text-[10px] font-bold uppercase tracking-tighter">
               <span className="text-foreground/80">Email Spoofing & Phishing</span>
-              <span className="text-amber-500">78%</span>
+              <span className="text-warning">78%</span>
             </div>
-            <div className="h-1.5 w-full bg-background rounded-full overflow-hidden border border-border/50">
-              <div className="h-full bg-amber-500 rounded-full w-[78%] transition-all duration-1000 ease-out delay-700"></div>
+            <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden border border-border/50">
+              <div className="h-full bg-warning rounded-full w-[78%] transition-all duration-1000 ease-out delay-700"></div>
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="flex justify-between text-[10px] font-bold uppercase tracking-tighter">
               <span className="text-foreground/80">Exposed Assets & Configs</span>
-              <span className="text-emerald">92%</span>
+              <span className="text-primary">92%</span>
             </div>
-            <div className="h-1.5 w-full bg-background rounded-full overflow-hidden border border-border/50">
-              <div className="h-full bg-emerald rounded-full w-[92%] transition-all duration-1000 ease-out delay-900"></div>
+            <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden border border-border/50">
+              <div className="h-full bg-primary rounded-full w-[92%] transition-all duration-1000 ease-out delay-900"></div>
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="flex justify-between text-[10px] font-bold uppercase tracking-tighter">
               <span className="text-foreground/80">Browser Hardening</span>
-              <span className="text-emerald">91%</span>
+              <span className="text-primary">91%</span>
             </div>
-            <div className="h-1.5 w-full bg-background rounded-full overflow-hidden border border-border/50">
-              <div className="h-full bg-emerald rounded-full w-[91%] transition-all duration-1000 ease-out delay-1100"></div>
+            <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden border border-border/50">
+              <div className="h-full bg-primary rounded-full w-[91%] transition-all duration-1000 ease-out delay-1100"></div>
             </div>
           </div>
         </div>
@@ -90,7 +90,7 @@ export default function HeroVisualization() {
         </div>
         <Link
           href="/sample-certificate"
-          className="text-[10px] font-black uppercase tracking-widest text-primary hover:text-emerald transition-colors px-3 py-1.5 rounded-lg border border-primary/20 hover:border-emerald/30 bg-primary/5"
+          className="text-[10px] font-bold uppercase tracking-widest text-primary hover:text-emerald transition-colors px-3 py-1.5 rounded-lg border border-primary/20 hover:border-emerald/30 bg-primary/5"
         >
           View Certificate
         </Link>
