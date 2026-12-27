@@ -29,11 +29,6 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Text Column (~55% -> col-span-7) */}
             <div className="lg:col-span-7 reveal reveal-left space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase">
-                <span className="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
-                Digital Security for Everyone
-              </div>
-
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold tracking-tight text-foreground leading-[1.1] text-balance">
                 Build customer trust with <strong className="text-primary font-bold">verifiable website security</strong>.
               </h1>
@@ -74,29 +69,29 @@ export default function HomePage() {
       {/* Customer Trust Section */}
       <section className="w-full py-16 md:py-32 bg-navy">
         <div className="container px-4 md:px-6 max-w-4xl mx-auto">
-          <div className="text-center space-y-6 mb-12 reveal reveal-up">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">Don't let a lack of trust cost you customers.</h2>
+          <div className="text-center space-y-6 mb-16 reveal reveal-up">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+              Don't let a lack of trust cost you customers.
+            </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Your website may be secure. But how would your customers know? Without visible and verifiable security assurances, customers may hesitate before sharing personal information, making purchases, or conducting business online.
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="bg-background/40 p-6 rounded-xl border border-border/50 reveal reveal-left stagger-1 hover:border-primary/30 transition-colors">
-              <h3 className="font-bold text-lg text-foreground mb-4">Without VERATIS</h3>
+            <div className="bg-background/40 p-6 rounded-3xl border border-border/50 reveal reveal-left stagger-1 hover:border-primary/30 transition-colors">
+              <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-4">Without VERATIS</h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Security efforts customers cannot easily verify</span></li>
-                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Potentially undetected external security risks</span></li>
-                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Unverifiable trust claims</span></li>
-                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Potential customer hesitation</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Customers may hesitate before sharing personal information</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Security practices are difficult for customers to evaluate</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Businesses lack a publicly accessible verification record</span></li>
               </ul>
             </div>
-            <div className="bg-background/40 p-6 rounded-xl border border-border/50 reveal reveal-right stagger-1 hover:border-primary/30 transition-colors">
-              <h3 className="font-bold text-lg text-foreground mb-4">With VERATIS</h3>
+            <div className="bg-background/40 p-6 rounded-3xl border border-border/50 reveal reveal-right stagger-1 hover:border-primary/30 transition-colors">
+              <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-4">With VERATIS</h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-start gap-3"><span className="text-emerald font-bold">✓</span><span>Recurring external security assessments</span></li>
-                <li className="flex items-start gap-3"><span className="text-emerald font-bold">✓</span><span>Actionable remediation guidance</span></li>
-                <li className="flex items-start gap-3"><span className="text-emerald font-bold">✓</span><span>Publicly verifiable security credentials</span></li>
-                <li className="flex items-start gap-3"><span className="text-emerald font-bold">✓</span><span>Greater transparency and customer confidence</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Visible and verifiable security credentials</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Accessible, timestamped verification information</span></li>
+                <li className="flex items-start gap-3"><span className="text-primary font-bold">×</span><span>Regular external assessments and actionable guidance</span></li>
               </ul>
             </div>
           </div>
@@ -151,8 +146,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Product Showcase - Sample Report & Certificate */}
-      <ProductShowcase />
+      {/* Sample Report / Certificate Preview */}
+      <section className="w-full py-12 md:py-24 bg-navy">
+        <div className="container px-4 md:px-6 max-w-6xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-2">
+            <Link href="/sample-report" className="block group h-full">
+              <div className="h-full bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/50 transition-all hover-lift reveal reveal-left stagger-1">
+                <h2 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">View Sample Report</h2>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  See a realistic demonstration of a VERATIS security assessment report with findings, grades and remediation guidance.
+                </p>
+                <span className="text-primary font-bold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">View Sample Report →</span>
+              </div>
+            </Link>
+            <Link href="/sample-certificate" className="block group h-full">
+              <div className="h-full bg-surface-elevated p-8 rounded-2xl border border-border hover:border-primary/50 transition-all hover-lift reveal reveal-right stagger-1">
+                <h2 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">View Sample Certificate</h2>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  See how VERATIS verification badges appear in practice and how customers can verify authenticity.
+                </p>
+                <span className="text-primary font-bold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">View Sample Certificate →</span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* What We Check Every Week */}
       <section className="w-full py-16 md:py-32 bg-background">
