@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import HeroVisualization from '@/components/HeroVisualization';
 import ProductShowcase from '@/components/ProductShowcase';
+import ScrollRevealProvider from '@/components/ScrollReveal';
 
 export const metadata = {
   title: "VERATIS | Build customer trust with verifiable website security",
@@ -9,7 +10,8 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
+    <ScrollRevealProvider>
+      <div className="flex flex-col min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="px-4 lg:px-6 h-16 flex items-center border-b border-border bg-background/50 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <Link href="/" className="flex items-center justify-center">
@@ -444,5 +446,6 @@ export default function HomePage() {
         </nav>
       </footer>
     </div>
+    </ScrollRevealProvider>
   );
 }
