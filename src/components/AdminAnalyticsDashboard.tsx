@@ -39,14 +39,14 @@ export function AdminAnalyticsDashboard({ initialTab, initialDays, userEmail }: 
     }
   }, []);
 
-  const handleAction = async (action: 'accept' | 'decline' | 'resend_invitation') => {
+  const handleAction = async (action: 'accept' | 'accept_with_password' | 'decline' | 'resend_invitation', adminPassword?: string) => {
     if (!selectedRequest) return;
 
     try {
       const response = await fetch(`/api/admin/access-requests/${selectedRequest.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action }),
+        body: JSON.stringify({ action, adminPassword }),
       });
 
       const data = await response.json();

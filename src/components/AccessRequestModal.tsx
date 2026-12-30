@@ -19,14 +19,16 @@ interface AccessRequestModalProps {
   request: AccessRequest | null;
   isOpen: boolean;
   onClose: () => void;
-  onAction: (action: 'accept' | 'decline' | 'resend_invitation') => Promise<void>;
+  onAction: (action: 'accept' | 'accept_with_password' | 'decline' | 'resend_invitation', adminPassword?: string) => Promise<void>;
 }
 
 export function AccessRequestModal({ request, isOpen, onClose, onAction }: AccessRequestModalProps) {
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  const [confirmAction, setConfirmAction] = useState<'accept' | 'decline' | null>(null);
+  const [confirmAction, setConfirmAction] = useState<'accept' | 'accept_with_password' | 'decline' | null>(null);
+  const [adminPassword, setAdminPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   if (!isOpen || !request) return null;
 
@@ -39,23 +41,24 @@ export function AccessRequestModal({ request, isOpen, onClose, onAction }: Acces
     }
   };
 
-  const handleAction = async (action: 'accept' | 'decline' | 'resend_invitation') => {
-    if (action === 'accept' || action === 'decline') {
+  const handleAction = async (action: 'accept' | 'accept_with_password' | 'decline' | 'resend_invitation') => {
+    if (action === 'accept' || action === 'accept_with_password' || action === 'decline') {
       setConfirmAction(action);
+      setAdminPassword('');
       return;
     }
 
     await executeAction(action);
   };
 
-  const executeAction = async (action: 'accept' | 'decline' | 'resend_invitation') => {
+  const executeAction = async (action: 'accept' | 'accept_with_password' | 'decline' | 'resend_invitation') => {
     setActionLoading(action);
     setError(null);
     setSuccess(null);
 
     try {
-      await onAction(action);
-      setSuccess(`${action.charAt(0).toUpperCase() + action.slice(1)} action completed successfully.`);
+      await onAction(action, adminPassword || undefined);
+      setSuccess(`${action.charAt(0).toUpperCase() + action.slice(1).replace('_', ' ')} action completed successfully.`);
       setTimeout(() => {
         onClose();
         setSuccess(null);
@@ -65,6 +68,7 @@ export function AccessRequestModal({ request, isOpen, onClose, onAction }: Acces
     } finally {
       setActionLoading(null);
       setConfirmAction(null);
+      setAdminPassword('');
     }
   };
 
@@ -158,16 +162,46 @@ export function AccessRequestModal({ request, isOpen, onClose, onAction }: Acces
           {confirmAction && (
             <div className="bg-white/5 border border-white/10 rounded-lg p-6 animate-in fade-in">
               <h3 className="text-lg font-bold mb-2">
-                {confirmAction === 'accept' ? 'Accept Request' : 'Decline Request'}
+                {confirmAction === 'accept' ? 'Accept Request (Invitation)' :
+                 confirmAction === 'accept_with_password' ? 'Accept Request (Set Password)' :
+                 'Decline Request'}
               </h3>
               <p className="text-[#94A3B8] mb-4">
                 {confirmAction === 'accept'
                   ? `Accept the access request for ${request.full_name} (${request.email})? An invitation will be sent to create their account.`
+                  : confirmAction === 'accept_with_password'
+                  ? `Accept the access request for ${request.full_name} (${request.email}) and create their account with a password? The password will be emailed to them.`
                   : `Decline the access request for ${request.full_name} (${request.email})? This cannot be undone.`}
               </p>
+
+              {confirmAction === 'accept_with_password' && (
+                <div className="mb-4">
+                  <label className="block text-xs uppercase tracking-wider text-[#94A3B8] mb-1">
+                    Admin Password (optional - leave blank to auto-generate)
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={adminPassword}
+                      onChange={(e) => setAdminPassword(e.target.value)}
+                      placeholder="Auto-generate secure password"
+                      className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 rounded-lg focus:outline-none focus:border-[#3457D5] pr-10"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-white"
+                    >
+                      {showPassword ? '🙈' : '👁️'}
+                    </button>
+                  </div>
+                  <p className="text-xs text-[#94A3B8] mt-1">Leave blank to auto-generate a secure 12-char password</p>
+                </div>
+              )}
+
               <div className="flex justify-end gap-3">
                 <button
-                  onClick={() => setConfirmAction(null)}
+                  onClick={() => { setConfirmAction(null); setAdminPassword(''); }}
                   className="px-4 py-2 text-sm font-medium text-[#94A3B8] bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
                 >
                   Cancel
@@ -176,12 +210,12 @@ export function AccessRequestModal({ request, isOpen, onClose, onAction }: Acces
                   onClick={handleConfirm}
                   disabled={actionLoading === confirmAction}
                   className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
-                    confirmAction === 'accept'
-                      ? 'bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20'
-                      : 'bg-red-500/10 text-red-500 hover:bg-red-500/20'
+                    confirmAction === 'decline'
+                      ? 'bg-red-500/10 text-red-500 hover:bg-red-500/20'
+                      : 'bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20'
                   }`}
                 >
-                  {actionLoading === confirmAction ? 'Processing...' : confirmAction === 'accept' ? 'Accept' : 'Decline'}
+                  {actionLoading === confirmAction ? 'Processing...' : confirmAction === 'decline' ? 'Decline' : 'Accept'}
                 </button>
               </div>
             </div>
@@ -196,7 +230,16 @@ export function AccessRequestModal({ request, isOpen, onClose, onAction }: Acces
                   disabled={actionLoading === 'accept'}
                   className="flex-1 min-w-[120px] px-4 py-2 text-sm font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 rounded-lg hover:bg-emerald-500/20 transition-colors disabled:opacity-50"
                 >
-                  {actionLoading === 'accept' ? 'Accepting...' : 'Accept Request'}
+                  {actionLoading === 'accept' ? 'Accepting...' : 'Accept (Invite)'}
+                </button>
+              )}
+              {canAccept && (
+                <button
+                  onClick={() => handleAction('accept_with_password')}
+                  disabled={actionLoading === 'accept_with_password'}
+                  className="flex-1 min-w-[120px] px-4 py-2 text-sm font-medium bg-[#3457D5]/10 text-[#3457D5] border border-[#3457D5]/20 rounded-lg hover:bg-[#3457D5]/20 transition-colors disabled:opacity-50"
+                >
+                  {actionLoading === 'accept_with_password' ? 'Creating...' : 'Accept (Set Password)'}
                 </button>
               )}
               {canDecline && (
