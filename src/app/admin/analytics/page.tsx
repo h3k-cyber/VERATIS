@@ -41,8 +41,29 @@ export default async function AnalyticsPage({
 }
 
 async function DashboardContent({ tab, days, userEmail }: { tab: string; days: number; userEmail: string }) {
-  const analyticsData = await getAnalyticsSummary(days, userEmail);
-  const requestsData = await getAccessRequestsSummary(days, userEmail);
+  let analyticsData: any[] = [];
+  let requestsData: any[] = [];
+  let fetchError: string | null = null;
+
+  try {
+    [analyticsData, requestsData] = await Promise.all([
+      getAnalyticsSummary(days, userEmail),
+      getAccessRequestsSummary(days, userEmail),
+    ]);
+  } catch (err) {
+    console.error('[DASHBOARD_CONTENT] Fetch error:', err);
+    fetchError = err instanceof Error ? err.message : 'Failed to load analytics data';
+  }
+
+  if (fetchError) {
+    return (
+      <div className="bg-[#111827] border border-red-500/20 rounded-lg p-6">
+        <h2 className="text-xl font-bold text-red-400 mb-4">Failed to Load Analytics</h2>
+        <p className="text-[#94A3B8] mb-4">{fetchError}</p>
+        <p className="text-xs text-[#94A3B8]">Check Vercel function logs for details. Ensure Supabase service role key is configured and analytics_events table exists.</p>
+      </div>
+    );
+  }
 
   const totalViews = analyticsData?.length || 0;
   const uniqueVisitors = new Set(analyticsData?.map(e => e.visitor_id).filter(Boolean)).size;
