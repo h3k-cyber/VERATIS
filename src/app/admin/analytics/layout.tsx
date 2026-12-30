@@ -25,8 +25,26 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const supabase = await createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
 
-  if (error || !user) redirect('/login');
-  if (!isAdministrator(user.email)) redirect('/dashboard');
+  console.log('[ADMIN_LAYOUT] Auth result:', {
+    hasError: !!error,
+    errorMessage: error?.message,
+    hasUser: !!user,
+    userEmail: user?.email,
+    userId: user?.id,
+  });
+
+  if (error || !user) {
+    console.log('[ADMIN_LAYOUT] Redirecting to /login - no valid session');
+    redirect('/login');
+  }
+
+  const adminCheck = isAdministrator(user.email);
+  console.log('[ADMIN_LAYOUT] Admin check result:', { email: user.email, adminCheck });
+
+  if (!adminCheck) {
+    console.log('[ADMIN_LAYOUT] Redirecting to /dashboard - not admin');
+    redirect('/dashboard');
+  }
 
   return (
     <div className="min-h-screen bg-[#0B0F19] text-[#F1F5F9] flex">
