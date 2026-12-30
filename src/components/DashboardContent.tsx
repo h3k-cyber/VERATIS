@@ -1,0 +1,158 @@
+'use client';
+
+import { AccessRequestModal } from '@/components/AccessRequestModal';
+import { useState } from 'react';
+
+interface DashboardContentProps {
+  tab: string;
+  days: number;
+  userEmail: string;
+  onOpenRequest: (req: any) => void;
+  analyticsData: any[];
+  requestsData: any[];
+}
+
+export function DashboardContent({ tab, days, userEmail, onOpenRequest, analyticsData, requestsData }: DashboardContentProps) {
+  const totalViews = analyticsData?.length || 0;
+  const uniqueVisitors = new Set(analyticsData?.map(e => e.visitor_id).filter(Boolean)).size;
+  const totalRequests = requestsData?.length || 0;
+  const avgViewsPerVisitor = uniqueVisitors > 0 ? (totalViews / uniqueVisitors).toFixed(1) : 0;
+
+  if (tab === 'requests') return <AccessRequestsView requestsData={requestsData} totalRequests={totalRequests} days={days} userEmail={userEmail} onOpenRequest={onOpenRequest} />;
+
+  const pageViews = analyticsData?.reduce((acc: any, event) => { acc[event.page_path] = (acc[event.page_path] || 0) + 1; return acc; }, {});
+  const sortedPages = Object.entries(pageViews || {}).map(([path, count]) => ({ path, count })).sort((a: any, b: any) => b.count - a.count).slice(0, 5);
+
+  return (
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <MetricCard title="Unique Visitors" value={uniqueVisitors} label="Estimates based on consent" />
+        <MetricCard title="Total Page Views" value={totalViews} label="Raw event count" />
+        <MetricCard title="Access Requests" value={totalRequests} label="Submissions received" />
+        <MetricCard title="Views per Visitor" value={avgViewsPerVisitor} label="Average engagement" />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 bg-[#111827] border border-white/5 rounded-lg p-6">
+          <h2 className="text-xl font-bold mb-6">Popular Pages</h2>
+          <div className="space-y-4">
+            {sortedPages.map((page: any) => {
+              const percentage = totalViews > 0 ? Math.round((page.count / totalViews) * 100) : 0;
+              return (
+                <div key={page.path} className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="font-medium">{page.path}</span>
+                    <span className="text-[#94A3B8]">{page.count} views ({percentage}%)</span>
+                  </div>
+                  <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                    <div className="bg-[#3457D5] h-full rounded-full" style={{ width: `${percentage}%` }}></div>
+                  </div>
+                </div>
+              );
+            })}
+            {sortedPages.length === 0 && <p className="text-[#94A3B8] text-center py-12">No traffic data available yet.</p>}
+          </div>
+        </div>
+
+        <div className="bg-[#111827] border border-white/5 rounded-lg p-6">
+          <h2 className="text-xl font-bold mb-6">Devices</h2>
+          <div className="space-y-6">
+            {['desktop', 'mobile', 'tablet', 'unknown'].map(type => {
+              const count = analyticsData?.filter(e => e.device_type === type).length || 0;
+              const percentage = totalViews > 0 ? Math.round((count / totalViews) * 100) : 0;
+              if (count === 0 && totalViews > 0) return null;
+              return (
+                <div key={type} className="flex items-center gap-4">
+                  <div className="w-full space-y-1">
+                    <div className="flex justify-between text-xs uppercase tracking-wider text-[#94A3B8]">
+                      <span>{type}</span><span>{percentage}%</span>
+                    </div>
+                    <div className="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                      <div className="bg-[#3457D5] h-full rounded-full" style={{ width: `${percentage}%` }}></div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+            {totalViews === 0 && <p className="text-[#94A3B8] text-center py-12">No device data.</p>}
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-[#111827] border border-white/5 rounded-lg p-6">
+        <h2 className="text-xl font-bold mb-6">Traffic Sources</h2>
+        <div className="space-y-4">
+          {['direct', 'search', 'social', 'referral', 'unknown'].map(source => {
+            const count = analyticsData?.filter(e => e.traffic_source === source).length || 0;
+            const percentage = totalViews > 0 ? Math.round((count / totalViews) * 100) : 0;
+            if (count === 0 && totalViews > 0) return null;
+            return (
+              <div key={source} className="flex justify-between text-sm">
+                <span className="capitalize">{source}</span>
+                <span className="text-[#94A3B8]">{count} ({percentage}%)</span>
+              </div>
+            );
+          })}
+          {totalViews === 0 && <p className="text-[#94A3B8] text-center py-8">No traffic source data.</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MetricCard({ title, value, label }: { title: string; value: string | number; label: string }) {
+  return (
+    <div className="bg-[#111827] border border-white/5 p-6 rounded-lg">
+      <h3 className="text-[#94A3B8] text-sm font-medium">{title}</h3>
+      <p className="text-3xl font-bold mt-2 text-[#F1F5F9]">{value}</p>
+      <span className="text-xs text-[#94A3B8] mt-1 block">{label}</span>
+    </div>
+  );
+}
+
+function AccessRequestsView({ requestsData, totalRequests, days, userEmail, onOpenRequest }: { requestsData: any[]; totalRequests: number; days: number; userEmail: string; onOpenRequest: (req: any) => void }) {
+  return (
+    <div className="bg-[#111827] border border-white/5 rounded-lg overflow-hidden">
+      <div className="p-6 border-b border-white/5">
+        <h2 className="text-xl font-bold">Access Requests</h2>
+        <p className="text-[#94A3B8] text-sm mt-1">Showing {totalRequests} requests from the last {days} days.</p>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left">
+          <thead>
+            <tr className="bg-white/5 text-[#94A3B8] text-xs uppercase tracking-wider">
+              <th className="px-6 py-3 font-medium">Name</th>
+              <th className="px-6 py-3 font-medium">Company</th>
+              <th className="px-6 py-3 font-medium">Email</th>
+              <th className="px-6 py-3 font-medium">Status</th>
+              <th className="px-6 py-3 font-medium">Date</th>
+              <th className="px-6 py-3 font-medium">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-white/5">
+            {requestsData?.length === 0 ? (
+              <tr><td colSpan={6} className="px-6 py-12 text-center text-[#94A3B8]">No requests found in this period.</td></tr>
+            ) : (
+              requestsData?.map((req) => (
+                <tr key={req.id} className="hover:bg-white/5 transition-colors cursor-pointer" onClick={() => onOpenRequest(req)}>
+                  <td className="px-6 py-4 font-medium">{req.full_name}</td>
+                  <td className="px-6 py-4 text-sm text-[#94A3B8]">{req.company_name || 'N/A'}</td>
+                  <td className="px-6 py-4 text-sm text-[#94A3B8]">{req.email}</td>
+                  <td className="px-6 py-4">
+                    <span className={`text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded ${
+                      req.status === 'pending' ? 'bg-amber-500/10 text-amber-500' :
+                      req.status === 'accepted' ? 'bg-emerald-500/10 text-emerald-500' :
+                      'bg-red-500/10 text-red-500'
+                    }`}>{req.status}</span>
+                  </td>
+                  <td className="px-6 py-4 text-sm text-[#94A3B8]">{new Date(req.created_at).toLocaleDateString()}</td>
+                  <td className="px-6 py-4 text-sm text-[#94A3B8]">Click to manage</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
