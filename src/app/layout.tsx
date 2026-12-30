@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+import { AnalyticsBanner } from "@/components/AnalyticsBanner";
 
 export const metadata: Metadata = {
   title: "VERATIS | Build customer trust with verifiable website security",
@@ -56,7 +58,9 @@ export default function RootLayout({
         <OrganizationJsonLd />
       </head>
       <body className="antialiased">
+        <AnalyticsTracker />
         {children}
+        <AnalyticsBanner />
       </body>
     </html>
   );
