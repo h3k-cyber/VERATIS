@@ -9,15 +9,26 @@ export default async function AnalyticsPage({
   const tab = (params.tab as string) || 'overview';
   const days = params.days ? parseInt(params.days as string) : 30;
 
-  // Get user for authorization
+  // Get user email for admin data queries (layout already verified auth/admin)
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user || !user.email) {
-    return <div>Loading...</div>;
+  // Layout already redirects if no user or not admin, but handle gracefully
+  const userEmail = user?.email;
+  if (!userEmail) {
+    return (
+      <div className="space-y-8">
+        <header className="flex justify-between items-center">
+          <div>
+            <h1 className="text-3xl font-bold">VERATIS Analytics</h1>
+          </div>
+        </header>
+        <div className="bg-[#111827] border border-yellow-500/20 rounded-lg p-6 text-center">
+          <p className="text-[#94A3B8]">Session not ready. Please refresh.</p>
+        </div>
+      </div>
+    );
   }
-
-  const userEmail = user.email;
 
   return (
     <div className="space-y-8">
@@ -33,9 +44,30 @@ export default async function AnalyticsPage({
         </div>
       </header>
 
-      <Suspense fallback={<div className="h-96 w-full animate-pulse bg-white/5 rounded-lg"></div>}>
+      <Suspense fallback={<DashboardSkeleton />}>
         <DashboardContent tab={tab} days={days} userEmail={userEmail} />
       </Suspense>
+    </div>
+  );
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        {[1, 2, 3, 4].map(i => (
+          <div key={i} className="bg-[#111827] border border-white/5 p-6 rounded-lg animate-pulse">
+            <div className="h-4 bg-white/10 rounded w-3/4 mb-2"></div>
+            <div className="h-8 bg-white/10 rounded w-1/2"></div>
+            <div className="h-3 bg-white/10 rounded w-1/3 mt-1"></div>
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 bg-[#111827] border border-white/5 rounded-lg p-6 animate-pulse h-96"></div>
+        <div className="bg-[#111827] border border-white/5 rounded-lg p-6 animate-pulse h-96"></div>
+      </div>
+      <div className="bg-[#111827] border border-white/5 rounded-lg p-6 animate-pulse h-64"></div>
     </div>
   );
 }
