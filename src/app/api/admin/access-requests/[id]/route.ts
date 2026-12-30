@@ -2,6 +2,12 @@ import { createClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient as createServerClient } from '@/lib/supabase-server';
 import { isAdministrator } from '@/lib/admin-config';
+import {
+  generateSecureToken,
+  generateTemporaryPassword,
+  storeTemporaryCredentials,
+  sendCredentialEmail
+} from '@/lib/secure-credentials';
 
 function getServiceRoleClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -28,52 +34,6 @@ async function verifyAdminAuth() {
   }
 
   return { authorized: true, user };
-}
-
-function generatePassword(length = 12): string {
-  const charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
-  let password = '';
-  for (let i = 0; i < length; i++) {
-    password += charset.charAt(Math.floor(Math.random() * charset.length));
-  }
-  // Ensure at least one of each required type
-  password = 'A' + 'a' + '1' + '!' + password.slice(4);
-  return password.split('').sort(() => Math.random() - 0.5).join('');
-}
-
-async function sendApprovalEmail(email: string, fullName: string, password: string, siteUrl: string) {
-  // In production, integrate with your email service (SendGrid, Resend, etc.)
-  // For now, log the credentials - replace with actual email sending
-  console.log('[ADMIN_API] ========================================');
-  console.log('[ADMIN_API] ACCOUNT CREATED - SEND EMAIL TO:', email);
-  console.log('[ADMIN_API] Name:', fullName);
-  console.log('[ADMIN_API] Password:', password);
-  console.log('[ADMIN_API] Login URL:', `${siteUrl}/login`);
-  console.log('[ADMIN_API] ========================================');
-
-  // TODO: Replace with actual email service integration
-  // Example with fetch to email API:
-  /*
-  await fetch('https://api.emailservice.com/send', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer YOUR_KEY' },
-    body: JSON.stringify({
-      to: email,
-      subject: 'Your VERATIS Account Has Been Approved',
-      html: `
-        <h2>Welcome to VERATIS, ${fullName}!</h2>
-        <p>Your access request has been approved.</p>
-        <p><strong>Your login credentials:</strong></p>
-        <p>Email: ${email}</p>
-        <p>Password: ${password}</p>
-        <p><a href="${siteUrl}/login">Login here</a></p>
-        <p>Please change your password after first login.</p>
-      `
-    })
-  });
-  */
-
-  return true;
 }
 
 export async function PATCH(
@@ -151,13 +111,14 @@ export async function PATCH(
 
       let userPassword: string;
       let userCreated = false;
+      let createUserData: { user: { id: string } | null } | null = null;
 
       if (action === 'accept_with_password') {
         // Admin provides or we generate a password
-        userPassword = adminPassword || generatePassword();
+        userPassword = adminPassword || generateTemporaryPassword();
 
         // Create user with password
-        const { data: createUserData, error: createError } = await supabase.auth.admin.createUser({
+        const createResult = await supabase.auth.admin.createUser({
           email: currentRequest.email,
           password: userPassword,
           email_confirm: true,
@@ -167,13 +128,14 @@ export async function PATCH(
           },
         });
 
-        if (createError) {
-          console.error('[ADMIN_API] Error creating user:', createError);
-          return NextResponse.json({ error: `Failed to create user: ${createError.message}` }, { status: 500 });
+        if (createResult.error) {
+          console.error('[ADMIN_API] Error creating user:', createResult.error);
+          return NextResponse.json({ error: `Failed to create user: ${createResult.error.message}` }, { status: 500 });
         }
 
+        createUserData = createResult.data;
         userCreated = true;
-        console.log('[ADMIN_API] User created with password for:', currentRequest.email);
+        console.log('[ADMIN_API] User created for:', currentRequest.email);
       } else {
         // Standard invitation flow
         const { data: inviteData, error: inviteError } = await supabase.auth.admin.inviteUserByEmail(
@@ -215,7 +177,7 @@ export async function PATCH(
         });
       }
 
-      // If we created user with password, update request status
+      // If we created user with password, store credentials securely and send email
       if (userCreated) {
         const { data: updatedRequest, error: updateError } = await supabase
           .from('access_requests')
@@ -229,21 +191,49 @@ export async function PATCH(
 
         if (updateError) {
           console.error('[ADMIN_API] Error updating request after create:', updateError);
+          // Try to clean up the created user
+          await supabase.auth.admin.deleteUser(createUserData?.user?.id || '');
           return NextResponse.json({ error: 'User created but failed to update request status' }, { status: 500 });
         }
 
-        // Send approval email with password
-        await sendApprovalEmail(
+        // Store temporary credentials securely and generate retrieval token
+        let token: string;
+        let expiresAt: string;
+        try {
+          const creds = await storeTemporaryCredentials(
+            currentRequest.email,
+            currentRequest.full_name,
+            userPassword,
+            24 // 24 hours
+          );
+          token = creds.token;
+          expiresAt = creds.expiresAt;
+        } catch (credError) {
+          console.error('[ADMIN_API] Failed to store credentials:', credError);
+          // Clean up user
+          await supabase.auth.admin.deleteUser(createUserData?.user?.id || '');
+          return NextResponse.json({ error: 'Failed to store credentials securely' }, { status: 500 });
+        }
+
+        // Send secure credential retrieval email via Resend
+        const emailSent = await sendCredentialEmail(
           currentRequest.email,
           currentRequest.full_name,
-          userPassword,
+          token,
           siteUrl
         );
 
+        if (!emailSent) {
+          console.warn('[ADMIN_API] Failed to send credential email - credentials stored but not delivered');
+          // Don't fail the request - credentials are stored and can be retrieved manually
+        }
+
         return NextResponse.json({
           request: updatedRequest,
-          message: 'Request accepted. User account created with password. Credentials logged.',
+          message: 'Request accepted. User account created with temporary password. Secure credential email sent.',
           passwordProvided: true,
+          emailSent,
+          credentialsExpireAt: expiresAt,
         });
       }
 
