@@ -38,18 +38,28 @@ export default function RequestAccessPage() {
       message: getString('message'),
     };
 
-    const supabase = createClient();
-    const { error: submitError } = await supabase
-      .from('access_requests')
-      .insert([data]);
+    try {
+      const response = await fetch('/api/request-access/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
 
-    if (submitError) {
-      // Log error for debugging but show user-friendly message
-      console.error('Access request submission error:', submitError.message);
+      const result = await response.json();
+
+      if (!response.ok) {
+        const errorMessage = result.details
+          ? Object.values(result.details).flat().join(', ')
+          : result.error || 'Failed to submit request';
+        setError(errorMessage);
+        setLoading(false);
+      } else {
+        setSubmitted(true);
+        setLoading(false);
+      }
+    } catch (error) {
+      console.error('Access request submission error:', error);
       setError('Sorry, we couldn\'t submit your request. Please try again later.');
-      setLoading(false);
-    } else {
-      setSubmitted(true);
       setLoading(false);
     }
   }
