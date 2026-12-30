@@ -5,9 +5,13 @@ import { isAdministrator } from '@/lib/admin-config';
 import {
   generateSecureToken,
   generateTemporaryPassword,
-  storeTemporaryCredentials,
-  sendCredentialEmail
+  storeTemporaryCredentials
 } from '@/lib/secure-credentials';
+import {
+  sendApprovalEmail,
+  sendDeclineEmail,
+  sendResendInvitationEmail
+} from '@/lib/email-service';
 
 function getServiceRoleClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -215,16 +219,16 @@ export async function PATCH(
           return NextResponse.json({ error: 'Failed to store credentials securely' }, { status: 500 });
         }
 
-        // Send secure credential retrieval email via Resend
-        const emailSent = await sendCredentialEmail(
+        // Send approval email with secure credential retrieval link
+        const emailResult = await sendApprovalEmail(
           currentRequest.email,
           currentRequest.full_name,
           token,
           siteUrl
         );
 
-        if (!emailSent) {
-          console.warn('[ADMIN_API] Failed to send credential email - credentials stored but not delivered');
+        if (!emailResult.success) {
+          console.warn('[ADMIN_API] Failed to send approval email:', emailResult.error);
           // Don't fail the request - credentials are stored and can be retrieved manually
         }
 
@@ -232,7 +236,7 @@ export async function PATCH(
           request: updatedRequest,
           message: 'Request accepted. User account created with temporary password. Secure credential email sent.',
           passwordProvided: true,
-          emailSent,
+          emailSent: emailResult.success,
           credentialsExpireAt: expiresAt,
         });
       }
@@ -259,9 +263,20 @@ export async function PATCH(
         return NextResponse.json({ error: `Failed to decline request: ${updateError.message}`, details: updateError }, { status: 500 });
       }
 
+      // Send decline notification email
+      const declineEmailResult = await sendDeclineEmail(
+        currentRequest.email,
+        currentRequest.full_name
+      );
+
+      if (!declineEmailResult.success) {
+        console.warn('[ADMIN_API] Failed to send decline email:', declineEmailResult.error);
+      }
+
       return NextResponse.json({
         request: updatedRequest,
-        message: 'Request declined.'
+        message: 'Request declined.',
+        declineEmailSent: declineEmailResult.success
       });
 
     } else if (action === 'resend_invitation') {
@@ -299,9 +314,22 @@ export async function PATCH(
           return NextResponse.json({ error: `Failed to resend invitation: ${inviteError.message}`, details: inviteError }, { status: 500 });
         }
 
+        // Send resend invitation email
+        const resendEmailResult = await sendResendInvitationEmail(
+          currentRequest.email,
+          currentRequest.full_name,
+          '', // No retrieval token needed for re-invite
+          siteUrl
+        );
+
+        if (!resendEmailResult.success) {
+          console.warn('[ADMIN_API] Failed to send resend invitation email:', resendEmailResult.error);
+        }
+
         return NextResponse.json({
           message: 'Invitation resent.',
           invitation: inviteData,
+          emailSent: resendEmailResult.success
         });
       } else {
         // User exists - send magic link
@@ -315,9 +343,22 @@ export async function PATCH(
           return NextResponse.json({ error: `Failed to generate login link: ${linkError.message}`, details: linkError }, { status: 500 });
         }
 
+        // Send resend invitation email with magic link
+        const resendEmailResult = await sendResendInvitationEmail(
+          currentRequest.email,
+          currentRequest.full_name,
+          '',
+          siteUrl
+        );
+
+        if (!resendEmailResult.success) {
+          console.warn('[ADMIN_API] Failed to send resend invitation email:', resendEmailResult.error);
+        }
+
         return NextResponse.json({
           message: 'User already has an account. Magic link generated for direct login.',
           magicLink: linkData?.properties?.action_link,
+          emailSent: resendEmailResult.success
         });
       }
 
