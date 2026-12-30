@@ -1,11 +1,11 @@
 -- Temporary Credentials Table for Secure Credential Delivery
--- Stores hashed temporary passwords with single-use retrieval tokens
+-- Stores encrypted temporary passwords with single-use retrieval tokens
 
 create table if not exists temporary_credentials (
   id uuid default uuid_generate_v4() primary key,
   email text not null,
   full_name text not null,
-  temporary_password_hash text not null,
+  temporary_password_encrypted text not null,
   token text unique not null,
   token_expires_at timestamp with time zone not null,
   consumed_at timestamp with time zone,

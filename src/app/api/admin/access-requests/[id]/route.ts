@@ -99,8 +99,8 @@ export async function PATCH(
           .single();
 
         if (updateError) {
-          console.error('[ADMIN_API] Error updating request:', updateError);
-          return NextResponse.json({ error: 'Failed to update request status' }, { status: 500 });
+          console.error('[ADMIN_API] Error updating request:', JSON.stringify(updateError, null, 2));
+          return NextResponse.json({ error: `Failed to update request status: ${updateError.message}`, details: updateError }, { status: 500 });
         }
 
         return NextResponse.json({
@@ -129,8 +129,8 @@ export async function PATCH(
         });
 
         if (createResult.error) {
-          console.error('[ADMIN_API] Error creating user:', createResult.error);
-          return NextResponse.json({ error: `Failed to create user: ${createResult.error.message}` }, { status: 500 });
+          console.error('[ADMIN_API] Error creating user:', JSON.stringify(createResult.error, null, 2));
+          return NextResponse.json({ error: `Failed to create user: ${createResult.error.message}`, details: createResult.error }, { status: 500 });
         }
 
         createUserData = createResult.data;
@@ -150,8 +150,8 @@ export async function PATCH(
         );
 
         if (inviteError) {
-          console.error('[ADMIN_API] Error inviting user:', inviteError);
-          return NextResponse.json({ error: `Failed to send invitation: ${inviteError.message}` }, { status: 500 });
+          console.error('[ADMIN_API] Error inviting user:', JSON.stringify(inviteError, null, 2));
+          return NextResponse.json({ error: `Failed to send invitation: ${inviteError.message}`, details: inviteError }, { status: 500 });
         }
 
         // Update request status
@@ -166,8 +166,8 @@ export async function PATCH(
           .single();
 
         if (updateError) {
-          console.error('[ADMIN_API] Error updating request after invite:', updateError);
-          return NextResponse.json({ error: 'Invitation sent but failed to update request status' }, { status: 500 });
+          console.error('[ADMIN_API] Error updating request after invite:', JSON.stringify(updateError, null, 2));
+          return NextResponse.json({ error: `Invitation sent but failed to update request status: ${updateError.message}`, details: updateError }, { status: 500 });
         }
 
         return NextResponse.json({
@@ -190,10 +190,10 @@ export async function PATCH(
           .single();
 
         if (updateError) {
-          console.error('[ADMIN_API] Error updating request after create:', updateError);
+          console.error('[ADMIN_API] Error updating request after create:', JSON.stringify(updateError, null, 2));
           // Try to clean up the created user
           await supabase.auth.admin.deleteUser(createUserData?.user?.id || '');
-          return NextResponse.json({ error: 'User created but failed to update request status' }, { status: 500 });
+          return NextResponse.json({ error: `Failed to update request status: ${updateError.message}`, details: updateError }, { status: 500 });
         }
 
         // Store temporary credentials securely and generate retrieval token
@@ -255,8 +255,8 @@ export async function PATCH(
         .single();
 
       if (updateError) {
-        console.error('[ADMIN_API] Error declining request:', updateError);
-        return NextResponse.json({ error: 'Failed to decline request' }, { status: 500 });
+        console.error('[ADMIN_API] Error declining request:', JSON.stringify(updateError, null, 2));
+        return NextResponse.json({ error: `Failed to decline request: ${updateError.message}`, details: updateError }, { status: 500 });
       }
 
       return NextResponse.json({
@@ -295,8 +295,8 @@ export async function PATCH(
         );
 
         if (inviteError) {
-          console.error('[ADMIN_API] Error re-inviting user:', inviteError);
-          return NextResponse.json({ error: `Failed to resend invitation: ${inviteError.message}` }, { status: 500 });
+          console.error('[ADMIN_API] Error re-inviting user:', JSON.stringify(inviteError, null, 2));
+          return NextResponse.json({ error: `Failed to resend invitation: ${inviteError.message}`, details: inviteError }, { status: 500 });
         }
 
         return NextResponse.json({
@@ -311,8 +311,8 @@ export async function PATCH(
         });
 
         if (linkError) {
-          console.error('[ADMIN_API] Error generating magic link:', linkError);
-          return NextResponse.json({ error: `Failed to generate login link: ${linkError.message}` }, { status: 500 });
+          console.error('[ADMIN_API] Error generating magic link:', JSON.stringify(linkError, null, 2));
+          return NextResponse.json({ error: `Failed to generate login link: ${linkError.message}`, details: linkError }, { status: 500 });
         }
 
         return NextResponse.json({
@@ -339,8 +339,8 @@ export async function PATCH(
         .single();
 
       if (updateError) {
-        console.error('[ADMIN_API] Error updating status:', updateError);
-        return NextResponse.json({ error: 'Failed to update status' }, { status: 500 });
+        console.error('[ADMIN_API] Error updating status:', JSON.stringify(updateError, null, 2));
+        return NextResponse.json({ error: `Failed to update status: ${updateError.message}`, details: updateError }, { status: 500 });
       }
 
       return NextResponse.json({ request: updatedRequest });
@@ -349,7 +349,10 @@ export async function PATCH(
     return NextResponse.json({ error: 'Invalid action' }, { status: 400 });
 
   } catch (err) {
-    console.error('[ADMIN_API] Unexpected error:', err);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    console.error('[ADMIN_API] Unexpected error:', err instanceof Error ? err.stack : JSON.stringify(err, null, 2));
+    return NextResponse.json({
+      error: 'Internal server error',
+      details: err instanceof Error ? err.message : String(err)
+    }, { status: 500 });
   }
 }
