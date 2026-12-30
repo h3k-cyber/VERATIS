@@ -1,4 +1,5 @@
 import { getAnalyticsSummary, getAccessRequestsSummary } from '@/lib/admin-data';
+import { createClient } from '@/lib/supabase-server';
 import { Suspense } from 'react';
 
 export default async function AnalyticsPage({
@@ -7,6 +8,16 @@ export default async function AnalyticsPage({
   const params = await searchParams;
   const tab = (params.tab as string) || 'overview';
   const days = params.days ? parseInt(params.days as string) : 30;
+
+  // Get user for authorization
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user || !user.email) {
+    return <div>Loading...</div>;
+  }
+
+  const userEmail = user.email;
 
   return (
     <div className="space-y-8">
@@ -23,22 +34,22 @@ export default async function AnalyticsPage({
       </header>
 
       <Suspense fallback={<div className="h-96 w-full animate-pulse bg-white/5 rounded-lg"></div>}>
-        <DashboardContent tab={tab} days={days} />
+        <DashboardContent tab={tab} days={days} userEmail={userEmail} />
       </Suspense>
     </div>
   );
 }
 
-async function DashboardContent({ tab, days }: { tab: string; days: number }) {
-  const analyticsData = await getAnalyticsSummary(days);
-  const requestsData = await getAccessRequestsSummary(days);
+async function DashboardContent({ tab, days, userEmail }: { tab: string; days: number; userEmail: string }) {
+  const analyticsData = await getAnalyticsSummary(days, userEmail);
+  const requestsData = await getAccessRequestsSummary(days, userEmail);
 
   const totalViews = analyticsData?.length || 0;
   const uniqueVisitors = new Set(analyticsData?.map(e => e.visitor_id).filter(Boolean)).size;
   const totalRequests = requestsData?.length || 0;
   const avgViewsPerVisitor = uniqueVisitors > 0 ? (totalViews / uniqueVisitors).toFixed(1) : 0;
 
-  if (tab === 'requests') return <AccessRequestsView requestsData={requestsData} totalRequests={totalRequests} days={days} />;
+  if (tab === 'requests') return <AccessRequestsView requestsData={requestsData} totalRequests={totalRequests} days={days} userEmail={userEmail} />;
 
   const pageViews = analyticsData?.reduce((acc: any, event) => { acc[event.page_path] = (acc[event.page_path] || 0) + 1; return acc; }, {});
   const sortedPages = Object.entries(pageViews || {}).map(([path, count]) => ({ path, count })).sort((a: any, b: any) => b.count - a.count).slice(0, 5);
@@ -130,7 +141,7 @@ function MetricCard({ title, value, label }: { title: string; value: string | nu
   );
 }
 
-function AccessRequestsView({ requestsData, totalRequests, days }: { requestsData: any[]; totalRequests: number; days: number }) {
+function AccessRequestsView({ requestsData, totalRequests, days, userEmail }: { requestsData: any[]; totalRequests: number; days: number; userEmail: string }) {
   return (
     <div className="bg-[#111827] border border-white/5 rounded-lg overflow-hidden">
       <div className="p-6 border-b border-white/5">

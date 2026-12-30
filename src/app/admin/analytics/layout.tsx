@@ -28,6 +28,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     redirect('/dashboard');
   }
 
+  // Pass user email to children via props would be cleaner, but for now
+  // the page will re-verify. We could optimize by using a context.
+
   return (
     <div className="min-h-screen bg-[#0B0F19] text-[#F1F5F9] flex">
       <aside className="w-64 border-r border-white/5 flex flex-col p-6 bg-[#111827]">

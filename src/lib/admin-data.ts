@@ -1,32 +1,26 @@
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
+import { createClient } from '@supabase/supabase-js';
 import { isAdministrator } from './admin-config';
 
-export async function getAdminSupabase() {
-  const cookieStore = await cookies();
-
-  const supabase = createServerClient(
+// Service role client for admin queries (bypasses RLS)
+function getServiceRoleClient() {
+  return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     {
-      cookies: {
-        getAll() { return cookieStore.getAll(); },
-        setAll(cookiesToSet) {},
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
       },
     }
   );
+}
 
-  const { data: { user } } = await supabase.auth.getUser();
-
-  if (!user || !isAdministrator(user.email)) {
+export async function getAnalyticsSummary(days: number = 30, userEmail: string) {
+  if (!isAdministrator(userEmail)) {
     throw new Error('Unauthorized');
   }
 
-  return supabase;
-}
-
-export async function getAnalyticsSummary(days: number = 30) {
-  const supabase = await getAdminSupabase();
+  const supabase = getServiceRoleClient();
   const startDate = new Date();
   startDate.setDate(startDate.getDate() - days);
   const startDateStr = startDate.toISOString();
@@ -41,8 +35,12 @@ export async function getAnalyticsSummary(days: number = 30) {
   return events;
 }
 
-export async function getAccessRequestsSummary(days?: number) {
-  const supabase = await getAdminSupabase();
+export async function getAccessRequestsSummary(days: number | undefined, userEmail: string) {
+  if (!isAdministrator(userEmail)) {
+    throw new Error('Unauthorized');
+  }
+
+  const supabase = getServiceRoleClient();
 
   let query = supabase
     .from('access_requests')
