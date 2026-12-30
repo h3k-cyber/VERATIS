@@ -26,3 +26,10 @@ create policy "Admin can read analytics"
       select email from profiles where account_status = 'active'
     )
   );
+
+-- Explicit service role access (bypasses RLS)
+create policy "Service role can manage analytics"
+  on analytics_events for all
+  to service_role
+  using (true)
+  with check (true);
