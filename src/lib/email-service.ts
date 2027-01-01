@@ -118,7 +118,7 @@ export async function sendApprovalEmail(
         </div>
 
         <div style="text-align: center; margin: 32px 0;">
-          <a href="${process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://veratis-tech.vercel.app'}/credential-retrieval?token=${retrievalToken}" style="background: #3457D5; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
+          <a href="${process.env.NEXT_PUBLIC_SITE_URL || loginUrl || 'https://veratis-tech.vercel.app'}/credential-retrieval?token=${retrievalToken}" style="background: #3457D5; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
             Retrieve Temporary Password
           </a>
         </div>
@@ -242,6 +242,7 @@ export async function sendDeclineEmail(
 
 /**
  * Send re-approval/resend invitation email
+ * If retrievalToken is empty/blank, sends a magic link login email instead
  */
 export async function sendResendInvitationEmail(
   email: string,
@@ -249,7 +250,94 @@ export async function sendResendInvitationEmail(
   retrievalToken: string,
   loginUrl: string
 ): Promise<{ success: boolean; messageId?: string; error?: string }> {
+  // If no retrieval token, send a magic link login email instead
+  if (!retrievalToken || retrievalToken.trim() === '') {
+    return sendMagicLinkEmail(email, fullName, loginUrl);
+  }
   return sendApprovalEmail(email, fullName, retrievalToken, loginUrl);
+}
+
+/**
+ * Send magic link login email for existing users
+ */
+async function sendMagicLinkEmail(
+  email: string,
+  fullName: string,
+  loginUrl: string
+): Promise<{ success: boolean; messageId?: string; error?: string }> {
+  const magicLink = `${loginUrl}/login?email=${encodeURIComponent(email)}`;
+
+  const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 20px;">
+      <div style="background: #0B0F19; border-radius: 12px; padding: 32px; color: #F1F5F9;">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h1 style="color: #3457D5; margin: 0; font-size: 28px;">VERATIS</h1>
+          <p style="color: #94A3B8; margin: 8px 0 0;">Digital Security for Everyone</p>
+        </div>
+
+        <h2 style="color: #F1F5F9; margin-top: 0;">Welcome back, ${fullName}!</h2>
+
+        <p style="color: #E2E8F0;">You already have a VERATIS account. Use the button below to sign in securely.</p>
+
+        <div style="text-align: center; margin: 32px 0;">
+          <a href="${magicLink}" style="background: #3457D5; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
+            Sign In to VERATIS
+          </a>
+        </div>
+
+        <p style="color: #94A3B8; font-size: 14px; margin-top: 24px;">
+          <strong>Important:</strong> This link will sign you in directly without a password.
+          For security, this link expires in 24 hours and can only be used once.
+        </p>
+
+        <div style="border-top: 1px solid #343C4C; padding-top: 20px; margin-top: 24px;">
+          <p style="margin: 0 0 8px; color: #E2E8F0;">Login URL:</p>
+          <p style="margin: 0; color: #3457D5; word-break: break-all;"><a href="${loginUrl}" style="color: #3457D5;">${loginUrl}</a></p>
+        </div>
+
+        <div style="margin-top: 24px; padding: 16px; background: #111827; border-radius: 8px; border-left: 4px solid #F59E0B;">
+          <p style="margin: 0; color: #FDE68A; font-size: 14px;">
+            <strong>Security Note:</strong> Never share this login link. VERATIS will never ask for your password via email.
+          </p>
+        </div>
+      </div>
+
+      <p style="text-align: center; color: #64748B; font-size: 12px; margin-top: 24px;">
+        © ${new Date().getFullYear()} VERATIS. All rights reserved.
+      </p>
+    </body>
+    </html>
+  `;
+
+  const text = `
+    Welcome back to VERATIS, ${fullName}!
+
+    You already have a VERATIS account. Use the link below to sign in securely.
+
+    Sign in: ${magicLink}
+
+    Important: This link will sign you in directly without a password.
+    For security, this link expires in 24 hours and can only be used once.
+
+    Login URL: ${loginUrl}
+
+    Security Note: Never share this login link. VERATIS will never ask for your password via email.
+
+    © ${new Date().getFullYear()} VERATIS. All rights reserved.
+  `;
+
+  return sendEmail({
+    to: email,
+    subject: 'Sign In to Your VERATIS Account',
+    html,
+    text,
+  });
 }
 
 /**

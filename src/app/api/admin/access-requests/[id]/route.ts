@@ -332,22 +332,12 @@ export async function PATCH(
           emailSent: resendEmailResult.success
         });
       } else {
-        // User exists - send magic link
-        const { data: linkData, error: linkError } = await supabase.auth.admin.generateLink({
-          type: 'magiclink',
-          email: currentRequest.email,
-        });
-
-        if (linkError) {
-          console.error('[ADMIN_API] Error generating magic link:', JSON.stringify(linkError, null, 2));
-          return NextResponse.json({ error: `Failed to generate login link: ${linkError.message}`, details: linkError }, { status: 500 });
-        }
-
-        // Send resend invitation email with magic link
+        // User exists - send magic link email
+        // The email service will generate a login link with the email as a parameter
         const resendEmailResult = await sendResendInvitationEmail(
           currentRequest.email,
           currentRequest.full_name,
-          '',
+          '', // Empty token triggers magic link email
           siteUrl
         );
 
@@ -356,8 +346,7 @@ export async function PATCH(
         }
 
         return NextResponse.json({
-          message: 'User already has an account. Magic link generated for direct login.',
-          magicLink: linkData?.properties?.action_link,
+          message: 'User already has an account. Magic link email sent for direct login.',
           emailSent: resendEmailResult.success
         });
       }
